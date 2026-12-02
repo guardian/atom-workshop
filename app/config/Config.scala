@@ -1,17 +1,10 @@
 package config
 
-import com.gu.{AppIdentity, AwsIdentity, DevIdentity}
 import play.api.Configuration
 import software.amazon.awssdk.auth.credentials.AwsCredentialsProviderChain
 
-class Config(initialConfiguration: Configuration, identity: AppIdentity) {
+class Config(initialConfiguration: Configuration, val appName: String, val stage: String) {
   val config = initialConfiguration.underlying
-
-  val (appName, stage) = identity match {
-    case aws: AwsIdentity => (aws.app, aws.stage)
-    case dev: DevIdentity => (dev.app, "DEV")
-  }
-
   val effectiveStage: String = if (stage.contentEquals("DEV")) "CODE" else stage
 
   val domain: String = domainFromStage(stage)
@@ -26,8 +19,8 @@ class Config(initialConfiguration: Configuration, identity: AppIdentity) {
   val videoBaseUrl = s"https://video.$serviceDomain"
 
   // Panda Auth
-  val pandaDomain: String = domain
-  val pandaAuthCallback: String = s"https://atomworkshop.$domain/oauthCallback"
+  val pandaDomain: String = if (stage == "LOCAL") "localhost" else domain
+  val pandaAuthCallback: String = s"https://atomworkshop.$pandaDomain/oauthCallback"
   val pandaSystem: String = config.getString("panda.system")
 
   // Kinesis
@@ -44,11 +37,13 @@ class Config(initialConfiguration: Configuration, identity: AppIdentity) {
   val publishedReindexDynamoTableName: String = getPropertyIfEnabled(kinesisEnabled, "aws.dynamo.live.reindexTableName")
 
   // CAPI
-  val capiApiKey: String = config.getString("capi.apiKey")
-  val capiPreviewIAMUrl: String = config.getString("capi.previewIAMUrl")
-  val capiLiveUrl: String = config.getString("capi.liveUrl")
-  val capiPreviewRole: String = config.getString("capi.previewRole")
-  val capiPreviewCredentials: AwsCredentialsProviderChain = AWS.capiPreviewCredentials(capiPreviewRole)
+  val capiEnabled: Boolean = initialConfiguration.getOptional[Boolean]("capi.enabled").getOrElse(true)
+  val capiApiKey: String = getPropertyIfEnabled(capiEnabled, "capi.apiKey")
+  val capiPreviewIAMUrl: String = getPropertyIfEnabled(capiEnabled, "capi.previewIAMUrl")
+  val capiLiveUrl: String = if (capiEnabled) config.getString("capi.liveUrl") else ""
+  private val capiPreviewRole = Option.when(capiEnabled)(config.getString("capi.previewRole"))
+  lazy val capiPreviewCredentials: AwsCredentialsProviderChain =
+    AWS.capiPreviewCredentials(capiPreviewRole.getOrElse(sys.error("CAPI is disabled")))
 
   // Presence
   val presenceEnabled: Boolean = getOptionalProperty("presence.enabled", config.getBoolean).getOrElse(true)

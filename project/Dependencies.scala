@@ -25,6 +25,7 @@ object Dependencies {
     "software.amazon.awssdk" % "dynamodb" % awsVersion,
     "software.amazon.awssdk" % "kinesis" % awsVersion,
     "software.amazon.awssdk" % "sts" % awsVersion,
+    "software.amazon.awssdk" % "url-connection-client" % awsVersion,
     "com.gu" %% "atom-manager-play" % atomLibVersion,
     "com.gu" %% "atom-publisher-lib" % atomLibVersion,
     "com.gu" %% "editorial-permissions-client" % "6.0.3",
