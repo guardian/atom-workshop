@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+smoke_dir=$(cd -- "$(dirname -- "$0")" && pwd -P)
+if [[ $# != 1 || ! -f $1 ]]; then
+  echo "Usage: bash smoke/run-preview path/to/atom-workshop_1.0_all.deb" >&2
+  exit 2
+fi
+
+: "${SMOKE_TEMPLATE:?Set SMOKE_TEMPLATE to atom-workshop-dynamo-db.yml from editorial-tools-platform}"
+if [[ ! -f $SMOKE_TEMPLATE || ! -r $SMOKE_TEMPLATE ]]; then
+  echo "SMOKE_TEMPLATE is not a readable file: $SMOKE_TEMPLATE" >&2
+  exit 2
+fi
+WORKSHOP_SMOKE_DEB=$(realpath -- "$1")
+SMOKE_TEMPLATE=$(realpath -- "$SMOKE_TEMPLATE")
+export WORKSHOP_SMOKE_DEB SMOKE_TEMPLATE
+scratch=$(mktemp -d "${TMPDIR:-/tmp}/workshop-smoke-XXXXXXXXXXXX")
+suffix=${scratch##*-}
+project="workshop-smoke-${suffix,,}"
+export WORKSHOP_SMOKE_STAGE="$scratch/stage"
+compose=(docker compose --env-file /dev/null -f "$smoke_dir/compose.yaml" -p "$project")
+started=false
+
+cleanup() {
+  local status=$?
+  if [[ $started == true ]]; then
+    if (( status != 0 )); then
+      "${compose[@]}" logs --no-color --tail 40 ministack >&2 || true
+    fi
+    "${compose[@]}" down --timeout 10 --volumes || status=1
+  fi
+  rm -rf -- "$scratch" || status=1
+  exit "$status"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# Resolve and stage everything before starting services on the isolated network.
+(cd "$smoke_dir" && sbt -batch \
+  'set Universal / com.typesafe.sbt.packager.universal.UniversalPlugin.autoImport.stagingDirectory := file(sys.env("WORKSHOP_SMOKE_STAGE"))' \
+  'Universal / stage')
+started=true
+"${compose[@]}" up --abort-on-container-exit --exit-code-from runner --no-attach ministack &
+# Waiting on a child lets the signal traps run promptly on CI cancellation.
+wait "$!"
