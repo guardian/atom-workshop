@@ -41,6 +41,8 @@ trap 'exit 143' TERM
 (cd "$smoke_dir" && sbt -batch \
   'set Universal / com.typesafe.sbt.packager.universal.UniversalPlugin.autoImport.stagingDirectory := file(sys.env("WORKSHOP_SMOKE_STAGE"))' \
   'Universal / stage')
+# The container runs as a non-root UID different from the staging user.
+chmod a+rx "$WORKSHOP_SMOKE_STAGE/bin/workshop-smoke"
 started=true
 "${compose[@]}" up --abort-on-container-exit --exit-code-from runner --no-attach ministack &
 # Waiting on a child lets the signal traps run promptly on CI cancellation.

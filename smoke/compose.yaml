@@ -13,7 +13,8 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     tmpfs:
-      - /tmp:mode=1777
+      # The harness extracts and executes the packaged Workshop launcher here.
+      - /tmp:mode=1777,exec
     working_dir: /tmp
     entrypoint: [timeout, --kill-after=10s, 5m, /opt/workshop-smoke/bin/workshop-smoke]
     command: [preview, /input/workshop.deb, /input/template.yaml]
