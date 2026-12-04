@@ -14,7 +14,7 @@ class Support(val controllerComponents: ControllerComponents, val wsClient: WSCl
 
   implicit val executionContext = controllerComponents.executionContext
 
-  private val signer = new IAMSigner(
+  private lazy val signer = new IAMSigner(
     credentialsProvider = config.capiPreviewCredentials,
     awsRegion = AWS.region.id
   )
@@ -22,12 +22,16 @@ class Support(val controllerComponents: ControllerComponents, val wsClient: WSCl
   private def getHeaders(url: String): Seq[(String,String)] = signer.addIAMHeaders(headers = Map.empty, uri = URI.create(url)).toSeq
 
   def capiProxy(path: String) = APIAuthAction.async { request =>
-    query(s"${config.capiLiveUrl}/$path?api-key=${config.capiApiKey}&${request.rawQueryString}", Seq.empty)
+    if (!config.capiEnabled) Future.successful(NotFound)
+    else query(s"${config.capiLiveUrl}/$path?api-key=${config.capiApiKey}&${request.rawQueryString}", Seq.empty)
   }
 
   def previewCapiProxy(path: String) = APIAuthAction.async { request =>
-    val url = s"${config.capiPreviewIAMUrl}/$path?${request.rawQueryString}"
-    query(url, getHeaders(url))
+    if (!config.capiEnabled) Future.successful(NotFound)
+    else {
+      val url = s"${config.capiPreviewIAMUrl}/$path?${request.rawQueryString}"
+      query(url, getHeaders(url))
+    }
   }
 
   def query(url: String, headers: Seq[(String, String)]): Future[Result] = {

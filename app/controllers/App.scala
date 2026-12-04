@@ -40,8 +40,8 @@ class App(
   private val previewDataStore = atomDataStores.getDataStore(Preview)
   private val publishedDataStore = atomDataStores.getDataStore(Live)
 
-  private val previewAtomPublisher = atomPublishers.previewAtomPublisher
-  private val liveAtomPublisher = atomPublishers.liveAtomPublisher
+  private lazy val previewAtomPublisher = atomPublishers.previewAtomPublisher
+  private lazy val liveAtomPublisher = atomPublishers.liveAtomPublisher
 
   def allowCORSAccess(methods: String, args: Any*) = CORSable(config.workflowUrl) {
     Action { implicit req =>

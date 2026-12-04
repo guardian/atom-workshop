@@ -11,22 +11,38 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  deploy:
-    name: Build deployment artifacts
+  build:
+    name: Build release package
     runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-      contents: read
-      pull-requests: write
+    outputs:
+      artifact-id: ${{ steps.release.outputs.artifact-id }}
 
     steps:
+      - name: Require access to the pinned platform template
+        env:
+          FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+          HAS_PLATFORM_SSH_KEY: ${{ secrets.SMOKE_PLATFORM_SSH_KEY != '' }}
+        shell: bash
+        run: |
+          if [[ $FORK_PR == true ]]; then
+            echo "::error::Fork PRs cannot run the required smoke test because they do not receive SMOKE_PLATFORM_SSH_KEY."
+            exit 1
+          fi
+          if [[ $HAS_PLATFORM_SSH_KEY != true ]]; then
+            echo "::error::Configure SMOKE_PLATFORM_SSH_KEY to fetch the private platform template."
+            exit 1
+          fi
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
-      - uses: guardian/setup-scala@v1
+      - uses: guardian/setup-scala@v2.0.1
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -44,8 +60,75 @@ jobs:
       - name: CI sbt
         shell: bash
         run: |
-          sbt clean compile test Debian/packageBin
+          sbt clean test 'Debian / packageBin'
 
+      - name: Collect release inputs
+        shell: bash
+        run: |
+          dpkg-deb --info target/atom-workshop_1.0_all.deb
+          mkdir release
+          cp target/atom-workshop_1.0_all.deb riff-raff.yaml release/
+
+      - name: Upload immutable release inputs
+        id: release
+        uses: actions/upload-artifact@v7
+        with:
+          name: workshop-release-${{ github.run_attempt }}
+          path: release/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+  preview-smoke:
+    name: Smoke test harness and packaged Workshop preview
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SMOKE_TEMPLATE: ${{ github.workspace }}/platform-template-source/cloudformation/composer-account/atom-workshop/atom-workshop-dynamo-db.yml
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the pinned platform template
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: guardian/editorial-tools-platform
+          ref: e00fac57b4126e6f842922c99e89e5be613ed8ca
+          ssh-key: ${{ secrets.SMOKE_PLATFORM_SSH_KEY }}
+          persist-credentials: false
+          path: platform-template-source
+          sparse-checkout: /cloudformation/composer-account/atom-workshop/atom-workshop-dynamo-db.yml
+          sparse-checkout-cone-mode: false
+      - uses: guardian/setup-scala@v2.0.1
+      - name: Check formatting and run harness unit tests
+        working-directory: smoke
+        run: sbt scalafmtCheckAll scalafmtSbtCheck test
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          path: release
+      - name: Deploy the platform slice and smoke test the package
+        run: bash smoke/run-preview release/atom-workshop_1.0_all.deb
+
+  publish:
+    name: Publish Atom Workshop
+    needs: [build, preview-smoke]
+    # An attempted upload may have written some or all objects for this run number.
+    # Reruns can verify the package again, but must never overwrite that release.
+    if: >-
+      github.run_attempt == '1' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          path: release
       - name: Upload to riff-raff
         uses: guardian/actions-riff-raff@v4
         with:
@@ -53,7 +136,37 @@ jobs:
           roleArn: ${{ secrets.GU_RIFF_RAFF_ROLE_ARN }}
           buildNumberOffset: 1319
           projectName: editorial-tools:atom-workshop
-          configPath: riff-raff.yaml
+          configPath: release/riff-raff.yaml
           contentDirectories: |
             atom-workshop:
-              - target/atom-workshop_1.0_all.deb
+              - release/atom-workshop_1.0_all.deb
+
+  # Preserve the original check name while making it cover the smoke and publication.
+  deploy:
+    name: Build deployment artifacts
+    needs: [build, preview-smoke, publish]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Check CI results
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          SMOKE_RESULT: ${{ needs.preview-smoke.result }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+        shell: bash
+        run: |
+          printf 'Build: %s; smoke: %s; publish: %s\n' \
+            "$BUILD_RESULT" "$SMOKE_RESULT" "$PUBLISH_RESULT"
+          [[ $BUILD_RESULT == success && $SMOKE_RESULT == success ]]
+          if [[ $PUBLISH_RESULT == success ]]; then
+            exit 0
+          fi
+          [[ $GITHUB_RUN_ATTEMPT != 1 && $PUBLISH_RESULT == skipped ]]
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          ### Riff-Raff publication skipped on rerun
+
+          Build and smoke checks passed, but reruns cannot publish. A previous attempt may have already uploaded artifacts for this build number.
+
+          Start a fresh eligible workflow run to publish a new build.
+          EOF

@@ -6,7 +6,9 @@ import com.gu.pandomainauth.model.AuthenticatedUser
 import play.api.Logging
 import services.Permissions
 import play.api.mvc.{RequestHeader, Result}
-import play.api.mvc.Results.Forbidden
+import play.api.mvc.Results.{Forbidden, Unauthorized}
+
+import scala.concurrent.Future
 
 trait PanDomainAuthActions extends AuthActions with Logging {
 
@@ -32,6 +34,12 @@ trait PanDomainAuthActions extends AuthActions with Logging {
   }
 
   override def authCallbackUrl: String
+
+  def oauthEnabled: Boolean
+
+  override def sendForAuth(implicit request: RequestHeader, email: Option[String]): Future[Result] =
+    if (oauthEnabled) super.sendForAuth(request, email)
+    else Future.successful(Unauthorized("Panda authentication required"))
 
   def permissions: Permissions
 }
