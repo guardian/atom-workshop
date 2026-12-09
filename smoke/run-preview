@@ -12,6 +12,10 @@ if [[ ! -f $SMOKE_TEMPLATE || ! -r $SMOKE_TEMPLATE ]]; then
   echo "SMOKE_TEMPLATE is not a readable file: $SMOKE_TEMPLATE" >&2
   exit 2
 fi
+if ! command -v timeout >/dev/null; then
+  echo "GNU timeout is required to run the Workshop smoke." >&2
+  exit 2
+fi
 WORKSHOP_SMOKE_DEB=$(realpath -- "$1")
 SMOKE_TEMPLATE=$(realpath -- "$SMOKE_TEMPLATE")
 export WORKSHOP_SMOKE_DEB SMOKE_TEMPLATE
@@ -21,17 +25,53 @@ project="workshop-smoke-${suffix,,}"
 export WORKSHOP_SMOKE_STAGE="$scratch/stage"
 compose=(docker compose --env-file /dev/null -f "$smoke_dir/compose.yaml" -p "$project")
 started=false
+compose_pid=
+
+run_compose() {
+  local limit=$1 operation=$2 status=0
+  shift 2
+  local -a timeout_command=(timeout --verbose --kill-after=5s "$limit" "${compose[@]}" "$operation" "$@")
+  if [[ $operation == up ]]; then
+    # Waiting on a child lets the signal traps run promptly on CI cancellation.
+    "${timeout_command[@]}" &
+    compose_pid=$!
+    wait "$compose_pid" || status=$?
+    compose_pid=
+  else
+    "${timeout_command[@]}" || status=$?
+  fi
+  if (( status == 124 || status == 137 )); then
+    # The in-container timeout can return the same status; only the host timeout logs its signals here.
+    echo "Docker Compose $operation exited with status $status (project: $project; host deadline: $limit)" >&2
+  fi
+  return "$status"
+}
 
 cleanup() {
-  local status=$?
-  if [[ $started == true ]]; then
-    if (( status != 0 )); then
-      "${compose[@]}" logs --no-color --tail 40 ministack >&2 || true
-    fi
-    "${compose[@]}" down --timeout 10 --volumes || status=1
+  local exit_status=$? cleanup_status=0
+  trap - EXIT
+  if [[ -n $compose_pid ]]; then
+    # Stop the attached client before collecting logs or removing its services.
+    trap '' INT TERM
+    kill -TERM "$compose_pid" 2>/dev/null || true
+    wait "$compose_pid" 2>/dev/null || true
   fi
-  rm -rf -- "$scratch" || status=1
-  exit "$status"
+  # Record cancellation while letting the bounded foreground cleanup finish.
+  trap '(( exit_status != 0 )) || exit_status=130' INT
+  trap '(( exit_status != 0 )) || exit_status=143' TERM
+  if [[ $started == true ]]; then
+    if (( exit_status != 0 )); then
+      run_compose 15s logs --no-color --tail 40 ministack >&2 || true
+    fi
+    run_compose 45s down --timeout 10 --volumes || cleanup_status=$?
+  fi
+  if ! rm -rf -- "$scratch" && (( cleanup_status == 0 )); then
+    cleanup_status=1
+  fi
+  if (( exit_status == 0 )); then
+    exit_status=$cleanup_status
+  fi
+  exit "$exit_status"
 }
 trap cleanup EXIT
 trap 'exit 130' INT
@@ -44,6 +84,4 @@ trap 'exit 143' TERM
 # The container runs as a non-root UID different from the staging user.
 chmod a+rx "$WORKSHOP_SMOKE_STAGE/bin/workshop-smoke"
 started=true
-"${compose[@]}" up --abort-on-container-exit --exit-code-from runner --no-attach ministack &
-# Waiting on a child lets the signal traps run promptly on CI cancellation.
-wait "$!"
+run_compose 10m up --abort-on-container-exit --exit-code-from runner --no-attach ministack
