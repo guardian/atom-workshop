@@ -23,9 +23,7 @@
     <body>
         <div class="wrap" id="react-mount"></div>
 
-        <script type="application/json" id="config">
-            @Html(clientConfigJson)
-        </script>
+        <div id="config" hidden data-config="@clientConfigJson"></div>
 
         @presenceJsLocation.map { presenceJs =>
             <script src="@presenceJs" type="application/javascript"></script>
