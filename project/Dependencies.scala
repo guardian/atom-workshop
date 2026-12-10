@@ -2,7 +2,7 @@ import play.sbt.PlayImport.ws
 import sbt.*
 
 object Dependencies {
-  lazy val atomLibVersion = "14.0.0"
+  lazy val atomLibVersion = "16.0.0-PREVIEW.glresolve-thrift-vuln.2026-12-08T2002.2fe6dfc3"
   lazy val awsVersion = "2.55.11"
   lazy val jacksonVersion = "2.17.2"
   lazy val jacksonDatabindVersion = "2.17.2"
