@@ -14,6 +14,11 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # Local smoke reads these literal values too.
+  PLATFORM_REF: e00fac57b4126e6f842922c99e89e5be613ed8ca
+  PLATFORM_TEMPLATE: cloudformation/composer-account/atom-workshop/atom-workshop-dynamo-db.yml
+
 jobs:
   build:
     name: Build release package
@@ -84,8 +89,6 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      SMOKE_TEMPLATE: ${{ github.workspace }}/platform-template-source/cloudformation/composer-account/atom-workshop/atom-workshop-dynamo-db.yml
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -94,11 +97,11 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: guardian/editorial-tools-platform
-          ref: e00fac57b4126e6f842922c99e89e5be613ed8ca
+          ref: ${{ env.PLATFORM_REF }}
           ssh-key: ${{ secrets.SMOKE_PLATFORM_SSH_KEY }}
           persist-credentials: false
           path: platform-template-source
-          sparse-checkout: /cloudformation/composer-account/atom-workshop/atom-workshop-dynamo-db.yml
+          sparse-checkout: /${{ env.PLATFORM_TEMPLATE }}
           sparse-checkout-cone-mode: false
       - uses: guardian/setup-scala@v2.0.1
       - name: Check formatting and run harness unit tests
@@ -109,7 +112,9 @@ jobs:
           artifact-ids: ${{ needs.build.outputs.artifact-id }}
           path: release
       - name: Deploy the platform slice and smoke test the package
-        run: bash smoke/run-preview release/atom-workshop_1.0_all.deb
+        env:
+          SMOKE_TEMPLATE: ${{ github.workspace }}/platform-template-source/${{ env.PLATFORM_TEMPLATE }}
+        run: ./scripts/test-smoke.sh release/atom-workshop_1.0_all.deb
 
   publish:
     name: Publish Atom Workshop

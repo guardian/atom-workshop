@@ -1,13 +1,53 @@
 # Atom Workshop release smoke
 
-On Linux, install Java 11, sbt, Bash, GNU `timeout`, and Docker Compose v2. Use the CI release `.deb` or build it locally as in CI. Set `SMOKE_TEMPLATE` to the absolute path of the DynamoDB template:
+## Run locally
+
+On Linux, install Java 11, sbt, Bash, GNU coreutils (`timeout` and `realpath`),
+and Docker Compose v2 with a running Docker engine that can bind-mount local
+files. You'll also need Git access to the platform repository unless you
+supply the template yourself.
 
 ```sh
-export SMOKE_TEMPLATE=/absolute/path/to/editorial-tools-platform/cloudformation/composer-account/atom-workshop/atom-workshop-dynamo-db.yml
-bash smoke/run-preview target/atom-workshop_1.0_all.deb
+./scripts/test-smoke.sh
 ```
 
-If you have the local validation fixture (`target/workshop-tables-smoke-input.yaml`), copy it outside `target/` before a clean build and set `SMOKE_TEMPLATE` to the absolute path of the copy.
+The default candidate is `target/atom-workshop_1.0_all.deb` in this repository.
+If it is missing, the script builds it using Yarn, the Node version in
+[`.nvmrc`](../.nvmrc), and sbt. If it already exists, the script reuses it.
+Pass an explicit path to test a downloaded CI package or another candidate.
+Explicit package paths and `SMOKE_TEMPLATE` overrides can be absolute or
+relative to the directory you invoke the script from. The package and template
+must be readable by the non-root smoke container.
+
+### Building a candidate
+
+To rebuild and run the unit tests explicitly, use the Node version in
+[`.nvmrc`](../.nvmrc), Yarn, Java 11, and sbt from the repository root:
+
+```sh
+yarn install --force --frozen-lockfile
+yarn build
+sbt clean test 'Debian / packageBin'
+```
+
+### Getting the platform template
+
+The script fetches the pinned template using your usual Git credentials and
+removes the temporary files when it exits. It uses SSH by default. If you
+authenticate over HTTPS, set
+`PLATFORM_REPO_URL=https://github.com/guardian/editorial-tools-platform.git`.
+
+To use a readable copy of the DynamoDB template and skip the fetch, run:
+
+```sh
+SMOKE_TEMPLATE=../editorial-tools-platform/cloudformation/composer-account/atom-workshop/atom-workshop-dynamo-db.yml \
+  ./scripts/test-smoke.sh /path/to/atom-workshop_1.0_all.deb
+```
+
+If you use the local validation fixture (`target/workshop-tables-smoke-input.yaml`),
+copy it outside `target/` before a clean build.
+
+## What the smoke tests
 
 The command stages the standalone Scala harness in a temporary directory and mounts it read-only, then runs it and the extracted package against a fresh MiniStack instance on a Compose internal network. The container running Workshop is non-root. No ports are published. The launcher uses the application's real routes, Panda cookie verification, permission checks and Play CSRF filter. A temporary RSA key signs two synthetic Panda identities, only one of which the local permission provider allows. The smoke also verifies that the allowed editor is rejected when their session is signed with a different key. With interactive OAuth disabled, rejected sessions receive a 401 without calling the identity provider.
 
@@ -32,7 +72,15 @@ Run `(cd smoke && sbt scalafmtCheckAll scalafmtSbtCheck test)` to check the slic
 
 ## CI and publication
 
-CI sparse-checks out the template from `guardian/editorial-tools-platform` at the commit pinned in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). To update the pin, verify that the new commit contains the template and change the full SHA in the platform checkout step. Install a read-only deploy key in the platform repository and store its private key in the `SMOKE_PLATFORM_SSH_KEY` Actions secret in Atom Workshop. Fork PRs fail before checkout because they cannot access the secret.
+The smoke job sparse-checks out `PLATFORM_TEMPLATE` from
+`guardian/editorial-tools-platform` at `PLATFORM_REF`. Install a read-only deploy
+key in the platform repository and store its private key in the
+`SMOKE_PLATFORM_SSH_KEY` Actions secret in Atom Workshop. To update the shared
+local/CI pin, verify that the new revision contains the template with `Stage`
+and both Workshop tables, replace the full SHA in `PLATFORM_REF` in
+[`.github/workflows/ci.yml`](../.github/workflows/ci.yml), and run
+`./scripts/test-smoke.sh` without an override to verify the new pin. Fork PRs fail before checkout because
+they cannot access the secret.
 
 Riff-Raff publication requires both the harness checks and the packaged smoke. Both smoke and publication fetch the immutable release bundle by artifact ID; GitHub checks the archive digest on download.
 
