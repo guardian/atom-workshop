@@ -20,13 +20,13 @@ services:
     command: [preview, /input/workshop.deb, /input/template.yaml]
     volumes:
       - type: bind
-        source: ${WORKSHOP_SMOKE_STAGE:?Run smoke/run-preview}
+        source: ${SMOKE_STAGING_DIR:?Run smoke/run}
         target: /opt/workshop-smoke
         read_only: true
         bind:
           create_host_path: false
       - type: bind
-        source: ${WORKSHOP_SMOKE_DEB:?Set the release package path}
+        source: ${SMOKE_DEB:?Set the release package path}
         target: /input/workshop.deb
         read_only: true
         bind:

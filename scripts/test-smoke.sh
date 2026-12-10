@@ -27,4 +27,4 @@ if [[ ! -f $package ]]; then
   exit 2
 fi
 
-exec "$repo_root/scripts/with-platform-template.sh" bash smoke/run-preview "$package"
+exec "$repo_root/scripts/with-platform-template.sh" ./smoke/run "$package"
