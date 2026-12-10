@@ -72,6 +72,12 @@ Run `(cd smoke && sbt scalafmtCheckAll scalafmtSbtCheck test)` to check the slic
 
 ## CI and publication
 
+Build checks run on every PR. On pushes to `main`, manual runs, and same-repository
+PRs other than Dependabot PRs, CI also runs the harness checks and packaged smoke.
+Fork and Dependabot PRs pass the required **Build deployment artifacts** check
+when the build passes and smoke and publication are both skipped. A missing key
+or a failed smoke fails the required check on eligible runs.
+
 The smoke job sparse-checks out `PLATFORM_TEMPLATE` from
 `guardian/editorial-tools-platform` at `PLATFORM_REF`. Install a read-only deploy
 key in the platform repository and store its private key in the
@@ -79,8 +85,7 @@ key in the platform repository and store its private key in the
 local/CI pin, verify that the new revision contains the template with `Stage`
 and both Workshop tables, replace the full SHA in `PLATFORM_REF` in
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), and run
-`./scripts/test-smoke.sh` without an override to verify the new pin. Fork PRs fail before checkout because
-they cannot access the secret.
+`./scripts/test-smoke.sh` without an override to verify the new pin.
 
 Riff-Raff publication requires both the harness checks and the packaged smoke. Both smoke and publication fetch the immutable release bundle by artifact ID; GitHub checks the archive digest on download.
 

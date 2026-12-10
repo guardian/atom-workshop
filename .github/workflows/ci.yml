@@ -25,22 +25,13 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       artifact-id: ${{ steps.release.outputs.artifact-id }}
+      release-eligible: >-
+        ${{ github.event_name != 'pull_request' ||
+        (github.event.pull_request.head.repo.full_name == github.repository &&
+        github.actor != 'dependabot[bot]' &&
+        github.event.pull_request.user.login != 'dependabot[bot]') }}
 
     steps:
-      - name: Require access to the pinned platform template
-        env:
-          FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
-          HAS_PLATFORM_SSH_KEY: ${{ secrets.SMOKE_PLATFORM_SSH_KEY != '' }}
-        shell: bash
-        run: |
-          if [[ $FORK_PR == true ]]; then
-            echo "::error::Fork PRs cannot run the required smoke test because they do not receive SMOKE_PLATFORM_SSH_KEY."
-            exit 1
-          fi
-          if [[ $HAS_PLATFORM_SSH_KEY != true ]]; then
-            echo "::error::Configure SMOKE_PLATFORM_SSH_KEY to fetch the private platform template."
-            exit 1
-          fi
       - name: Checkout code
         uses: actions/checkout@v7.0.1
         with:
@@ -87,9 +78,19 @@ jobs:
   preview-smoke:
     name: Smoke test harness and packaged Workshop preview
     needs: build
+    if: needs.build.outputs.release-eligible == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Require access to the pinned platform template
+        env:
+          HAS_PLATFORM_SSH_KEY: ${{ secrets.SMOKE_PLATFORM_SSH_KEY != '' }}
+        shell: bash
+        run: |
+          if [[ $HAS_PLATFORM_SSH_KEY != true ]]; then
+            echo "::error::Configure SMOKE_PLATFORM_SSH_KEY to fetch the private platform template."
+            exit 1
+          fi
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
@@ -121,9 +122,7 @@ jobs:
     needs: [build, preview-smoke]
     # An attempted upload may have written some or all objects for this run number.
     # Reruns can verify the package again, but must never overwrite that release.
-    if: >-
-      github.run_attempt == '1' &&
-      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.run_attempt == '1' && needs.preview-smoke.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -157,13 +156,20 @@ jobs:
       - name: Check CI results
         env:
           BUILD_RESULT: ${{ needs.build.result }}
+          RELEASE_ELIGIBLE: ${{ needs.build.outputs.release-eligible }}
           SMOKE_RESULT: ${{ needs.preview-smoke.result }}
           PUBLISH_RESULT: ${{ needs.publish.result }}
         shell: bash
         run: |
           printf 'Build: %s; smoke: %s; publish: %s\n' \
             "$BUILD_RESULT" "$SMOKE_RESULT" "$PUBLISH_RESULT"
-          [[ $BUILD_RESULT == success && $SMOKE_RESULT == success ]]
+          [[ $BUILD_RESULT == success ]]
+          if [[ $RELEASE_ELIGIBLE == false ]]; then
+            [[ $SMOKE_RESULT == skipped && $PUBLISH_RESULT == skipped ]]
+            echo 'Build checks passed. Preview smoke and Riff-Raff publication are skipped for fork and Dependabot PRs.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ $RELEASE_ELIGIBLE == true && $SMOKE_RESULT == success ]]
           if [[ $PUBLISH_RESULT == success ]]; then
             exit 0
           fi
