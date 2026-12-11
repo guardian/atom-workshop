@@ -19,7 +19,7 @@ function extractConfigFromPage() {
   if (!configEl) {
     return {};
   }
-  return JSON.parse(configEl.innerHTML);
+  return JSON.parse(configEl.getAttribute('data-config'));
 }
 
 const store = configureStore();
