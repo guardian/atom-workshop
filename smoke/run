@@ -3,7 +3,7 @@ set -euo pipefail
 
 smoke_dir=$(cd -- "$(dirname -- "$0")" && pwd -P)
 if [[ $# != 1 || ! -f $1 ]]; then
-  echo "Usage: bash smoke/run-preview path/to/atom-workshop_1.0_all.deb" >&2
+  echo "Usage: $0 path/to/atom-workshop_1.0_all.deb" >&2
   exit 2
 fi
 
@@ -16,13 +16,13 @@ if ! command -v timeout >/dev/null; then
   echo "GNU timeout is required to run the Workshop smoke." >&2
   exit 2
 fi
-WORKSHOP_SMOKE_DEB=$(realpath -- "$1")
+SMOKE_DEB=$(realpath -- "$1")
 SMOKE_TEMPLATE=$(realpath -- "$SMOKE_TEMPLATE")
-export WORKSHOP_SMOKE_DEB SMOKE_TEMPLATE
+export SMOKE_DEB SMOKE_TEMPLATE
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/workshop-smoke-XXXXXXXXXXXX")
 suffix=${scratch##*-}
-project="workshop-smoke-${suffix,,}"
-export WORKSHOP_SMOKE_STAGE="$scratch/stage"
+project="workshop-smoke-$(LC_ALL=C tr '[:upper:]' '[:lower:]' <<< "$suffix")"
+export SMOKE_STAGING_DIR="$scratch/stage"
 compose=(docker compose --env-file /dev/null -f "$smoke_dir/compose.yaml" -p "$project")
 started=false
 compose_pid=
@@ -79,9 +79,9 @@ trap 'exit 143' TERM
 
 # Resolve and stage everything before starting services on the isolated network.
 (cd "$smoke_dir" && sbt -batch \
-  'set Universal / com.typesafe.sbt.packager.universal.UniversalPlugin.autoImport.stagingDirectory := file(sys.env("WORKSHOP_SMOKE_STAGE"))' \
+  'set Universal / com.typesafe.sbt.packager.universal.UniversalPlugin.autoImport.stagingDirectory := file(sys.env("SMOKE_STAGING_DIR"))' \
   'Universal / stage')
 # The container runs as a non-root UID different from the staging user.
-chmod a+rx "$WORKSHOP_SMOKE_STAGE/bin/workshop-smoke"
+chmod a+rx "$SMOKE_STAGING_DIR/bin/workshop-smoke"
 started=true
 run_compose 10m up --abort-on-container-exit --exit-code-from runner --no-attach ministack
