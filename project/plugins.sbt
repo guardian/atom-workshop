@@ -1,6 +1,6 @@
 logLevel := Level.Warn
 
-libraryDependencies += "org.vafer" % "jdeb" % "1.6" artifacts Artifact("jdeb", "jar", "jar")
+libraryDependencies += "org.vafer" % "jdeb" % "1.14" artifacts Artifact("jdeb", "jar", "jar")
 
 // jdeb brings a separate build-only copy of Plexus Utils.
 dependencyOverrides += "org.codehaus.plexus" % "plexus-utils" % "3.6.1"
