@@ -15,7 +15,6 @@ import externalAtom from '../reducers/externalAtomReducer';
 import queryParams from '../reducers/queryParamsReducer';
 import workflow from '../reducers/workflowReducer';
 import commonsDivisions from '../reducers/commonsDivisionsReducer';
-import searchSuggestions from '../reducers/searchSuggestionsReducer';
 import audioPageData from './audioPageDataReducer';
 import {routerReducer} from 'react-router-redux';
 
@@ -35,7 +34,6 @@ export const rootReducer = combineReducers({
   queryParams,
   workflow,
   commonsDivisions,
-  searchSuggestions,
   audioPageData,
   routing: routerReducer
 });
