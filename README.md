@@ -49,7 +49,7 @@ components for embedding in articles.
 - **AWS CLI** — [installation guide](http://docs.aws.amazon.com/cli/latest/userguide/installing.html)
 - **AWS credentials** for the `composer` and `capi` accounts, obtained from
   [Janus](https://janus.gutools.co.uk/multi-credentials?&permissionIds=capi-dev,composer-dev)
-- **Node & Java 11** — managed via [mise](https://mise.jdx.dev/) using [`.tool-versions`](.tool-versions):
+- **Node & Java 21** — managed via [mise](https://mise.jdx.dev/) using [`.tool-versions`](.tool-versions):
 
   ```shell
   mise install

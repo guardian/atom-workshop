@@ -2,7 +2,7 @@
 
 ## Run locally
 
-On Linux, install Java 11, sbt, Bash, GNU coreutils (`timeout` and `realpath`),
+On Linux, install Java 21, sbt, Bash, GNU coreutils (`timeout` and `realpath`),
 and Docker Compose v2 with a running Docker engine that can bind-mount local
 files. You'll also need Git access to the platform repository unless you
 supply the template yourself.
@@ -22,7 +22,7 @@ must be readable by the non-root smoke container.
 ### Building a candidate
 
 To rebuild and run the unit tests explicitly, use the Node version in
-[`.tool-versions`](../.tool-versions), Yarn, Java 11, and sbt from the repository root:
+[`.tool-versions`](../.tool-versions), Yarn, Java 21, and sbt from the repository root:
 
 ```sh
 yarn install --force --frozen-lockfile

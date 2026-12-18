@@ -1,3 +1,4 @@
-java corretto-11
+java corretto-21
 node 20.8.1
+sbt 1
 yarn 1.22.22
