@@ -1,23 +1,21 @@
 import {combineReducers } from 'redux';
-
+import atomList from '../reducers/atomListReducer';
+import atom from '../reducers/atomReducer';
+import atomUsages from '../reducers/atomUsagesReducer';
+import commonsDivisions from '../reducers/commonsDivisionsReducer';
 import config from '../reducers/configReducer';
+import error from '../reducers/errorReducer';
+import externalAtom from '../reducers/externalAtomReducer';
+import formErrors from '../reducers/formErrorsReducer';
 import presenceClient from '../reducers/presenceClientReducer';
 import presence from '../reducers/presenceReducer';
-import error from '../reducers/errorReducer';
-import formErrors from '../reducers/formErrorsReducer';
-import atom from '../reducers/atomReducer';
+import queryParams from '../reducers/queryParamsReducer';
 import saveState from '../reducers/saveStateReducer';
-import atomList from '../reducers/atomListReducer';
-import atomUsages from '../reducers/atomUsagesReducer';
+import searchSuggestions from '../reducers/searchSuggestionsReducer';
 import suggestedContent from '../reducers/suggestedContentReducer';
 import suggestionsForLatestContent from '../reducers/suggestionsForLatestContent';
-import externalAtom from '../reducers/externalAtomReducer';
-import queryParams from '../reducers/queryParamsReducer';
 import workflow from '../reducers/workflowReducer';
-import commonsDivisions from '../reducers/commonsDivisionsReducer';
-import searchSuggestions from '../reducers/searchSuggestionsReducer';
 import audioPageData from './audioPageDataReducer';
-import {routerReducer} from 'react-router-redux';
 
 export const rootReducer = combineReducers({
   config,
@@ -36,6 +34,5 @@ export const rootReducer = combineReducers({
   workflow,
   commonsDivisions,
   searchSuggestions,
-  audioPageData,
-  routing: routerReducer
+  audioPageData
 });

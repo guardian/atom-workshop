@@ -1,15 +1,15 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import { ManagedForm, ManagedField } from '../../../ManagedEditor';
-import FormFieldTextInput from '../../../FormFields/FormFieldTextInput';
-import FormFieldsRichTextEditor from '../../../FormFields/FormFieldRichTextEditor';
-import FormFieldDateTextInput from '../../../FormFields/FormFieldDateTextInput';
-import FormFieldSelectBox from '../../../FormFields/FormFieldSelectBox';
-// import FormFieldRadioButtons from '../../../FormFields/FormFieldRadioButtons';
-import FormFieldCheckbox from '../../../FormFields/FormFieldCheckbox';
-import ShowErrors from '../../../Utilities/ShowErrors';
+import React from 'react';
 import { errorPropType } from '../../../../constants/errorPropType';
-import { wordLimits, tooLongMsg } from '../../../../util/wordLimits';
+import { tooLongMsg, wordLimits } from '../../../../util/wordLimits';
+import FormFieldCheckbox from '../../../FormFields/FormFieldCheckbox';
+import FormFieldDateTextInput from '../../../FormFields/FormFieldDateTextInput';
+import FormFieldsRichTextEditor from '../../../FormFields/FormFieldRichTextEditor';
+import FormFieldSelectBox from '../../../FormFields/FormFieldSelectBox';
+import FormFieldTextInput from '../../../FormFields/FormFieldTextInput';
+import { ManagedField, ManagedForm } from '../../../ManagedEditor';
+// import FormFieldRadioButtons from '../../../FormFields/FormFieldRadioButtons';
+import ShowErrors from '../../../Utilities/ShowErrors';
 
 export class TimelineItem extends React.Component {
   static propTypes = {

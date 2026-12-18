@@ -1,12 +1,11 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
+import React from 'react';
 import {createTarget} from '../../services/TargetingApi';
-
-import {ManagedForm, ManagedField} from '../ManagedEditor';
-import FormFieldTextInput from '../FormFields/FormFieldTextInput';
-import FormFieldTagPicker from '../FormFields/FormFieldTagPicker';
-import FormFieldDateInput from '../FormFields/FormFieldDateInput';
 import FormFieldArrayWrapper from '../FormFields/FormFieldArrayWrapper';
+import FormFieldDateInput from '../FormFields/FormFieldDateInput';
+import FormFieldTagPicker from '../FormFields/FormFieldTagPicker';
+import FormFieldTextInput from '../FormFields/FormFieldTextInput';
+import {ManagedField, ManagedForm} from '../ManagedEditor';
 
 
 class CreateTargetForm extends React.Component {

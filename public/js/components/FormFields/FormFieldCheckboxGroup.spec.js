@@ -1,6 +1,6 @@
+import {render} from '@testing-library/react';
 import React from 'react';
 import FormFieldCheckboxGroup from './FormFieldCheckboxGroup';
-import renderer from 'react-test-renderer';
 
 let fieldLabel = 'test',
     fieldName = 'test',
@@ -8,11 +8,9 @@ let fieldLabel = 'test',
     checkValues = ['one', 'two', 'three'];
 
 test('Should render', () => {
-
   const updateFn = jest.fn();
-  const component = renderer.create(
+  const {container} = render(
     <FormFieldCheckboxGroup fieldLabel={fieldLabel} fieldName={fieldName} fieldValue={fieldValue} checkValues={checkValues} onUpdateField={updateFn} />
   );
-  let tree = component.toJSON();
-  expect(tree).toMatchSnapshot();
+  expect(container.firstChild).toMatchSnapshot();
 });

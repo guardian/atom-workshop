@@ -1,10 +1,10 @@
-import React from "react";
 import {PropTypes} from "prop-types";
-import FormFieldImageSelect from "../../FormFields/FormFieldImageSelect";
-import FormFieldArrayWrapper from "../../FormFields/FormFieldArrayWrapper";
-import { GuideItem } from "./GuideFields/GuideItem";
-import { ManagedField, ManagedForm } from "../../ManagedEditor";
+import React from "react";
 import { atomPropType } from "../../../constants/atomPropType";
+import FormFieldArrayWrapper from "../../FormFields/FormFieldArrayWrapper";
+import FormFieldImageSelect from "../../FormFields/FormFieldImageSelect";
+import { ManagedField, ManagedForm } from "../../ManagedEditor";
+import { GuideItem } from "./GuideFields/GuideItem";
 
 export class GuideEditor extends React.Component {
   static propTypes = {

@@ -1,7 +1,7 @@
 import {
   getAtomByType,
-  isAtomTypeEditable,
-  getCreateUrlFromAtomType
+  getCreateUrlFromAtomType,
+  isAtomTypeEditable
 } from './atomData';
 
 jest.mock('../util/storeAccessor');

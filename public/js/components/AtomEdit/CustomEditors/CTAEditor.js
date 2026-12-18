@@ -1,10 +1,9 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-
-import {ManagedForm, ManagedField} from '../../ManagedEditor';
-import FormFieldTextInput from '../../FormFields/FormFieldTextInput';
-import FormFieldArrayWrapper from '../../FormFields/FormFieldArrayWrapper';
+import React from 'react';
 import {isHttpsUrl} from '../../../util/validators';
+import FormFieldArrayWrapper from '../../FormFields/FormFieldArrayWrapper';
+import FormFieldTextInput from '../../FormFields/FormFieldTextInput';
+import {ManagedField, ManagedForm} from '../../ManagedEditor';
 
 export class CTAEditor extends React.Component {
 

@@ -1,14 +1,14 @@
-import React from 'react';
+import format from 'date-fns/format';
+import _ from 'lodash';
 import {PropTypes} from 'prop-types';
+import React from 'react';
 import {atomPropType} from '../../constants/atomPropType.js';
 import {WorkflowStatus} from '../../constants/workflow';
 import WorkflowApi from '../../services/WorkflowApi';
 import { getStore } from '../../util/storeAccessor';
-import {ManagedForm, ManagedField} from '../ManagedEditor';
-import FormFieldSelectBox from '../FormFields/FormFieldSelectBox';
 import FormFieldDateInput from '../FormFields/FormFieldDateInput';
-import format from 'date-fns/format';
-import _ from 'lodash';
+import FormFieldSelectBox from '../FormFields/FormFieldSelectBox';
+import {ManagedField, ManagedForm} from '../ManagedEditor';
 
 class Workflow extends React.Component {
 

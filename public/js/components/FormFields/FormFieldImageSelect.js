@@ -1,15 +1,15 @@
-import React from 'react';
-import { PropTypes } from 'prop-types';
 import filesize from 'filesize';
-import Modal from '../Utilities/Modal';
-import ShowErrors from '../Utilities/ShowErrors';
+import { PropTypes } from 'prop-types';
+import React from 'react';
 import { errorPropType } from '../../constants/errorPropType';
 import {
-  parseImageFromGridCrop,
   findSmallestAssetAboveWidth,
   gridUrlFromApiUrl,
+  parseImageFromGridCrop,
 } from '../../util/imageHelpers';
 import { logInfo } from '../../util/logger';
+import Modal from '../Utilities/Modal';
+import ShowErrors from '../Utilities/ShowErrors';
 
 const assetPropType = PropTypes.shape({
   mimeType: PropTypes.string.isRequired,

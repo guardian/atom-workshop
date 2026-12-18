@@ -1,8 +1,8 @@
-import {latestCommonsDivisions} from '../../services/Parliament';
-import AtomsApi from '../../services/AtomsApi';
-import {logError} from '../../util/logger';
 import {PropTypes} from 'prop-types';
 import {atomPropType} from '../../constants/atomPropType';
+import AtomsApi from '../../services/AtomsApi';
+import {latestCommonsDivisions} from '../../services/Parliament';
+import {logError} from '../../util/logger';
 
 const MPPropType = PropTypes.shape({
   name: PropTypes.string.isRequired,

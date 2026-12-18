@@ -1,5 +1,5 @@
+import { sanitiseQuery, uriEncodeParams } from '../util/uriEncodeParams';
 import { pandaFetch } from './pandaFetch';
-import { uriEncodeParams, sanitiseQuery } from '../util/uriEncodeParams';
 
 export const searchTags = (searchText) => {
   return pandaFetch(

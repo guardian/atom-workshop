@@ -1,7 +1,7 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import ShowErrors from '../Utilities/ShowErrors';
+import React from 'react';
 import { errorPropType } from '../../constants/errorPropType';
+import ShowErrors from '../Utilities/ShowErrors';
 import FormFieldCheckbox from './FormFieldCheckbox';
 
 export default class FormFieldCheckboxGroup extends React.Component {

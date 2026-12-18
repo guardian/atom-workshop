@@ -1,5 +1,5 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
+import React from 'react';
 import {atomPropType} from '../../constants/atomPropType.js';
 
 class EmbeddedAtomPick extends React.Component {

@@ -1,9 +1,10 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import Header from './Header/Header';
+import React from 'react';
+import { connect } from 'react-redux';
 import AppMessage from './AppMessage/AppMessage';
+import Header from './Header/Header';
 
-import { routerShape } from 'react-router/lib/PropTypes';
+//REDUX CONNECTIONS
 
 class Page extends React.Component {
 
@@ -13,18 +14,20 @@ class Page extends React.Component {
       isEmbedded: PropTypes.bool.isRequired
     }),
     error: PropTypes.string,
-    router: routerShape
+    location: PropTypes.shape({
+      pathname: PropTypes.string.isRequired
+    })
   };
 
   isFindPage() {
-    return this.props.router.isActive("/find");
+    return Boolean(this.props.location && this.props.location.pathname.startsWith('/find'));
   }
 
   render() {
     return (
       <div className={this.props.config.isEmbedded ? "page is-embedded" : "page"}>
         <div className="page__header">
-          <Header router={this.props.router} isFindPage={this.isFindPage()} />
+          <Header isFindPage={this.isFindPage()} />
           <AppMessage error={this.props.error} />
         </div>
         <div className="page__content">
@@ -34,9 +37,6 @@ class Page extends React.Component {
     );
   }
 }
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
 
 function mapStateToProps(state) {
   return {

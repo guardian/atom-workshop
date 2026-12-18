@@ -1,8 +1,11 @@
-import React from 'react';
-import {PropTypes} from 'prop-types';
-import {CommonsDivisionResultPropType} from '../../actions/ParliamentActions/getLatestCommonsDivisions.js';
-import CommonsDivision from './CommonsDivision';
 import moment from 'moment';
+import {PropTypes} from 'prop-types';
+import React from 'react';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import {CommonsDivisionResultPropType} from '../../actions/ParliamentActions/getLatestCommonsDivisions.js';
+import * as getLatestCommonsDivisions from '../../actions/ParliamentActions/getLatestCommonsDivisions.js';
+import CommonsDivision from './CommonsDivision';
 
 class CommonsDivisions extends React.Component {
   static propTypes = {
@@ -37,11 +40,6 @@ class CommonsDivisions extends React.Component {
     }
   }
 }
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import * as getLatestCommonsDivisions from '../../actions/ParliamentActions/getLatestCommonsDivisions.js';
 
 function mapStateToProps(state) {
   return {

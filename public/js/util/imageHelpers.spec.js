@@ -1,9 +1,9 @@
 import {
-  parseMimeType,
-  parseImageFromGridCrop,
   findSmallestAsset,
   findSmallestAssetAboveWidth,
   gridUrlFromApiUrl,
+  parseImageFromGridCrop,
+  parseMimeType,
 } from './imageHelpers';
 
 test('parseImageFromGridCrop', () => {

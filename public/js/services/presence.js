@@ -1,5 +1,5 @@
-import { getStore } from '../util/storeAccessor';
 import {logError} from '../util/logger';
+import { getStore } from '../util/storeAccessor';
 
 export const subscribeToPresence = (atomType, atomId) => {
   const store = getStore();

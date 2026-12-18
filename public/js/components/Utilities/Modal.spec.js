@@ -1,59 +1,50 @@
+import {fireEvent, render} from '@testing-library/react';
 import React from 'react';
 import Modal from './Modal';
-import renderer from 'react-test-renderer';
-import {configure, shallow} from 'enzyme';
-import Adapter from 'enzyme-adapter-react-16';
-
-configure({ adapter: new Adapter() });
 
 test('Should render null when closed', () => {
-  const component = renderer.create(
+  const {container} = render(
     <Modal isOpen={false} dismiss={() => {}}><div>Modal Contents</div></Modal>
   );
-  let tree = component.toJSON();
-  expect(tree).toMatchSnapshot();
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 test('Should render contents when open', () => {
-  const component = renderer.create(
+  const {container} = render(
     <Modal isOpen={true} dismiss={() => {}}><div>Modal Contents</div></Modal>
   );
-  let tree = component.toJSON();
-  expect(tree).toMatchSnapshot();
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 test('Should call dismiss function when close clicked', () => {
-
   const dismissFn = jest.fn();
-  const modal = shallow(
+  const {container} = render(
     <Modal isOpen={true} dismiss={dismissFn}>
       <div>Modal Contents</div>
     </Modal>
   );
-  modal.find('.modal__dismiss').simulate('click');
+  fireEvent.click(container.querySelector('.modal__dismiss'));
   expect(dismissFn).toHaveBeenCalledTimes(1);
 });
 
 test('Should call dismiss function when background clicked', () => {
-
   const dismissFn = jest.fn();
-  const modal = shallow(
+  const {container} = render(
     <Modal isOpen={true} dismiss={dismissFn}>
       <div>Modal Contents</div>
     </Modal>
   );
-  modal.find('.modal').simulate('click');
+  fireEvent.click(container.querySelector('.modal'));
   expect(dismissFn).toHaveBeenCalledTimes(1);
 });
 
 test('Should not call dismiss function when content clicked', () => {
-
   const dismissFn = jest.fn();
-  const modal = shallow(
+  const {container} = render(
     <Modal isOpen={true} dismiss={dismissFn}>
       <div>Modal Contents</div>
     </Modal>
   );
-  modal.find('.modal__content').simulate('click', { stopPropagation() {} });
+  fireEvent.click(container.querySelector('.modal__content'));
   expect(dismissFn).not.toHaveBeenCalled();
 });

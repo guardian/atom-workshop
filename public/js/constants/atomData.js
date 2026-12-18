@@ -6,8 +6,8 @@
 //createUri - a lodash template that will be passed gutoolsDomain.
 //statsUrl - a lodash template that will be passed atomId, atomType
 
-import { PropTypes } from 'prop-types';
 import _template from 'lodash/fp/template';
+import { PropTypes } from 'prop-types';
 import { logInfo } from '../util/logger';
 import { getStore } from '../util/storeAccessor';
 

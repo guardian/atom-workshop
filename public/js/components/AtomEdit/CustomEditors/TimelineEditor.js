@@ -1,10 +1,10 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import FormFieldArrayWrapper from '../../FormFields/FormFieldArrayWrapper';
-import {TimelineItem} from './TimelineFields/TimelineItem';
-import {ManagedField, ManagedForm} from '../../ManagedEditor';
+import React from 'react';
 import {atomPropType} from '../../../constants/atomPropType';
+import FormFieldArrayWrapper from '../../FormFields/FormFieldArrayWrapper';
 import FormFieldsRichTextEditor from '../../FormFields/FormFieldRichTextEditor';
+import {ManagedField, ManagedForm} from '../../ManagedEditor';
+import {TimelineItem} from './TimelineFields/TimelineItem';
 
 export class TimelineEditor extends React.Component {
 

@@ -2,18 +2,16 @@
 
 exports[`Should render 1`] = `
 <div
-  className="form__row"
+  class="form__row"
 >
   <label
-    className="form__label"
-    htmlFor="test"
+    class="form__label"
+    for="test"
   >
     test
   </label>
   <select
-    className="form__field form__field--select"
-    onChange={[Function]}
-    value="test"
+    class="form__field form__field--select"
   >
     <option
       value="test"

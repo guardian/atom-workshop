@@ -1,36 +1,28 @@
+import {fireEvent, render} from '@testing-library/react';
 import React from 'react';
 import FormFieldNumericInput from './FormFieldNumericInput';
-import renderer from 'react-test-renderer';
-import {configure, shallow} from 'enzyme';
-import Adapter from 'enzyme-adapter-react-16';
-
-configure({ adapter: new Adapter() });
 
 let fieldLabel = 'test',
     fieldName = 'test',
     fieldValue= 1;
 
 test('Should render', () => {
-
   const updateFn = jest.fn();
-  const component = renderer.create(
+  const {container} = render(
     <FormFieldNumericInput fieldLabel={fieldLabel} fieldName={fieldName} fieldValue={fieldValue} onUpdateField={updateFn} />
   );
-  let tree = component.toJSON();
-  expect(tree).toMatchSnapshot();
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 test('Should call update function on change', () => {
-
   const updateFn = jest.fn();
-  const input = shallow(
+  const {container} = render(
     <FormFieldNumericInput fieldLabel={fieldLabel} fieldName={fieldName} fieldValue={fieldValue} onUpdateField={updateFn} />
   );
 
-  input.find('input').simulate('change', {target: {value: "test"}});
-  expect(updateFn).toHaveBeenCalledTimes(0);
-  input.find('input').simulate('change', {target: {value: "1"}});
-  expect(updateFn).toHaveBeenCalledTimes(1);
-
-
+  const input = container.querySelector('input');
+  fireEvent.change(input, {target: {value: ""}});
+  expect(updateFn).toHaveBeenCalledWith(undefined);
+  fireEvent.change(input, {target: {value: "2"}});
+  expect(updateFn).toHaveBeenCalledWith(2);
 });

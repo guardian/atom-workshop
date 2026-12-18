@@ -1,13 +1,12 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import {atomPropType} from '../../constants/atomPropType.js';
+import React from 'react';
 import {allAtomTypes} from '../../constants/atomData.js';
-
-import {ManagedForm, ManagedField} from '../ManagedEditor';
+import {atomPropType} from '../../constants/atomPropType.js';
 import {getTitleForAtom, isAtomWorkshopEditable} from '../../util/atomDataExtractors';
-import FormFieldTextInput from '../FormFields/FormFieldTextInput';
 import FormFieldArrayWrapper from '../FormFields/FormFieldArrayWrapper';
 import FormFieldTagPicker from '../FormFields/FormFieldTagPicker';
+import FormFieldTextInput from '../FormFields/FormFieldTextInput';
+import {ManagedField, ManagedForm} from '../ManagedEditor';
 
 export default class AtomEditHeader extends React.Component {
 

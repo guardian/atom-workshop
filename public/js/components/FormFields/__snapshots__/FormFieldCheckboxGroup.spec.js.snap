@@ -2,61 +2,57 @@
 
 exports[`Should render 1`] = `
 <div
-  className="form__row"
+  class="form__row"
 >
   <label
-    className="form__label"
-    htmlFor="test"
+    class="form__label"
+    for="test"
   >
     test
   </label>
   <div
-    className="form__ group form__group--checkbox--one"
+    class="form__ group form__group--checkbox--one"
   >
     <input
-      checked={true}
-      className="form__checkbox"
+      checked=""
+      class="form__checkbox"
       name="one"
-      onChange={[Function]}
       type="checkbox"
-      value={true}
+      value="true"
     />
     <span
-      className="form__label form__label--checkbox"
+      class="form__label form__label--checkbox"
     >
       one
     </span>
   </div>
   <div
-    className="form__ group form__group--checkbox--two"
+    class="form__ group form__group--checkbox--two"
   >
     <input
-      checked={true}
-      className="form__checkbox"
+      checked=""
+      class="form__checkbox"
       name="two"
-      onChange={[Function]}
       type="checkbox"
-      value={true}
+      value="true"
     />
     <span
-      className="form__label form__label--checkbox"
+      class="form__label form__label--checkbox"
     >
       two
     </span>
   </div>
   <div
-    className="form__ group form__group--checkbox--three"
+    class="form__ group form__group--checkbox--three"
   >
     <input
-      checked={false}
-      className="form__checkbox"
+      class="form__checkbox"
       name="three"
-      onChange={[Function]}
       type="checkbox"
-      value={false}
+      value="false"
     />
     <span
-      className="form__label form__label--checkbox"
+      class="form__label form__label--checkbox"
     >
       three
     </span>

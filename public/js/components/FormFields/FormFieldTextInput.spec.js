@@ -1,33 +1,26 @@
+import {fireEvent, render} from '@testing-library/react';
 import React from 'react';
 import FormFieldTextInput from './FormFieldTextInput';
-import renderer from 'react-test-renderer';
-import {configure, shallow} from 'enzyme';
-import Adapter from 'enzyme-adapter-react-16';
-
-configure({ adapter: new Adapter() });
 
 let fieldLabel = 'test',
     fieldName = 'test',
     fieldValue= 'test';
 
 test('Should render', () => {
-
   const updateFn = jest.fn();
-  const component = renderer.create(
+  const {container} = render(
     <FormFieldTextInput fieldLabel={fieldLabel} fieldName={fieldName} fieldValue={fieldValue} onUpdateField={updateFn} />
   );
-  let tree = component.toJSON();
-  expect(tree).toMatchSnapshot();
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 test('Should call update function on change', () => {
-
   const updateFn = jest.fn();
-  const input = shallow(
+  const {container} = render(
     <FormFieldTextInput fieldLabel={fieldLabel} fieldName={fieldName} fieldValue={fieldValue} onUpdateField={updateFn} />
   );
 
-  input.find('input').simulate('change', {target: {value: "test"}});
+  fireEvent.change(container.querySelector('input'), {target: {value: "updated"}});
 
   expect(updateFn).toHaveBeenCalledTimes(1);
 });

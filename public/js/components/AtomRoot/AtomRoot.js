@@ -1,7 +1,12 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import AtomEmbed from '../AtomEmbed/AtomEmbed';
+import React from 'react';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import * as getAtomActions from '../../actions/AtomActions/getAtom.js';
+import * as getStatusActions from '../../actions/WorkflowActions/getStatus.js';
+import * as trackInWorkflowActions from '../../actions/WorkflowActions/trackInWorkflow.js';
 import {atomPropType} from '../../constants/atomPropType.js';
+import AtomEmbed from '../AtomEmbed/AtomEmbed';
 
 class AtomRoot extends React.Component {
 
@@ -52,14 +57,6 @@ class AtomRoot extends React.Component {
     );
   }
 }
-
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import * as getAtomActions from '../../actions/AtomActions/getAtom.js';
-import * as trackInWorkflowActions from '../../actions/WorkflowActions/trackInWorkflow.js';
-import * as getStatusActions from '../../actions/WorkflowActions/getStatus.js';
 
 function mapStateToProps(state) {
   return {

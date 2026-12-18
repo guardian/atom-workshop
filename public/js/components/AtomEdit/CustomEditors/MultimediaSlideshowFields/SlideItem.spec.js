@@ -1,17 +1,12 @@
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import React from 'react';
-import { configure, mount } from 'enzyme';
-import Adapter from 'enzyme-adapter-react-16';
-import { SlideItem } from './SlideItem';
-import FormFieldImageSelect from '../../../FormFields/FormFieldImageSelect';
-import FormFieldMediaAtomSelect from '../../../FormFields/FormFieldMediaAtomSelect';
 import { fetchCapiAtom } from '../../../../services/capi';
+import { SlideItem } from './SlideItem';
 
 // A factory, as the real module pulls in panda-session, which Jest can't parse.
 jest.mock('../../../../services/capi', () => ({
   fetchCapiAtom: jest.fn(() => new Promise(() => {})),
 }));
-
-configure({ adapter: new Adapter() });
 
 const asset = (width, height) => ({
   file: `https://media.test/${width}.jpg`,
@@ -29,7 +24,7 @@ const image = {
 const video = { mediaAtom: { mediaAtomId: 'video-atom-id' } };
 
 const renderSlide = (fieldValue, onUpdateField = jest.fn()) =>
-  mount(
+  render(
     <SlideItem
       fieldName="slides-0"
       fieldValue={fieldValue}
@@ -40,37 +35,37 @@ const renderSlide = (fieldValue, onUpdateField = jest.fn()) =>
   );
 
 test('slides with media start collapsed, showing a thumbnail and summary', () => {
-  const slide = renderSlide({
+  const { container } = renderSlide({
     content: { image },
     label: 'One',
     caption: 'First slide',
   });
 
-  expect(slide.find('.slide__body').prop('hidden')).toBe(true);
-  expect(slide.find('img.slide__thumbnail').prop('src')).toBe(
+  expect(container.querySelector('.slide__body').hidden).toBe(true);
+  expect(container.querySelector('img.slide__thumbnail').getAttribute('src')).toBe(
     'https://media.test/140.jpg'
   );
-  expect(slide.find('.slide__summary').text()).toContain('First slide');
-  expect(slide.find('.image-select__image-details').text()).not.toMatch(
+  expect(container.querySelector('.slide__summary').textContent).toContain('First slide');
+  expect(container.querySelector('.image-select__image-details').textContent).not.toMatch(
     /Size|Dimensions/
   );
 });
 
 test('slides whose image has only small assets still render', () => {
   const smallImage = { ...image, assets: [asset(60, 36), asset(90, 54)] };
-  const slide = renderSlide({ content: { image: smallImage } });
+  const { container } = renderSlide({ content: { image: smallImage } });
 
-  expect(slide.find('img.slide__thumbnail').prop('src')).toBe(
+  expect(container.querySelector('img.slide__thumbnail').getAttribute('src')).toBe(
     'https://media.test/90.jpg'
   );
 });
 
 test('slide media can be replaced but not removed', () => {
   [{ image }, video].forEach((content) => {
-    const slide = renderSlide({ content });
+    const { container } = renderSlide({ content });
 
-    expect(slide.find('.image-select__replace-button')).toHaveLength(1);
-    expect(slide.find('.image-select__remove-button')).toHaveLength(0);
+    expect(container.querySelectorAll('.image-select__replace-button')).toHaveLength(1);
+    expect(container.querySelectorAll('.image-select__remove-button')).toHaveLength(0);
   });
 });
 
@@ -78,64 +73,75 @@ test('video slides show the media atom poster', async () => {
   fetchCapiAtom.mockResolvedValueOnce({
     data: { media: { posterImage: image } },
   });
-  const slide = renderSlide({
+  const { container } = renderSlide({
     content: { mediaAtom: { mediaAtomId: 'poster-atom-id' } },
   });
 
-  await new Promise((resolve) => setTimeout(resolve, 0));
-  slide.update();
-
-  expect(fetchCapiAtom).toHaveBeenCalledWith('media', 'poster-atom-id');
-  expect(slide.find('.slide__thumbnail--video img').prop('src')).toBe(
-    'https://media.test/140.jpg'
-  );
+  await waitFor(() => {
+    expect(fetchCapiAtom).toHaveBeenCalledWith('media', 'poster-atom-id');
+    expect(container.querySelector('.slide__thumbnail--video img').getAttribute('src')).toBe(
+      'https://media.test/140.jpg'
+    );
+  });
 });
 
 test('new slides start expanded', () => {
-  const slide = renderSlide(undefined);
+  const { container } = renderSlide(undefined);
 
-  expect(slide.find('.slide__body').prop('hidden')).toBe(false);
-  expect(slide.find('.slide__thumbnail--missing').text()).toBe('No image');
+  expect(container.querySelector('.slide__body').hidden).toBe(false);
+  expect(container.querySelector('.slide__thumbnail--missing').textContent).toBe('No image');
 });
 
 test('clicking the header toggles the slide fields', () => {
-  const slide = renderSlide({ content: video });
+  const { container } = renderSlide({ content: video });
+  const header = container.querySelector('.slide__header');
 
-  slide.find('.slide__header').simulate('click');
-  expect(slide.find('.slide__body').prop('hidden')).toBe(false);
-  expect(slide.find('.slide__header').prop('aria-expanded')).toBe(true);
+  fireEvent.click(header);
+  expect(container.querySelector('.slide__body').hidden).toBe(false);
+  expect(header.getAttribute('aria-expanded')).toBe('true');
 
-  slide.find('.slide__header').simulate('click');
-  expect(slide.find('.slide__body').prop('hidden')).toBe(true);
+  fireEvent.click(header);
+  expect(container.querySelector('.slide__body').hidden).toBe(true);
 });
 
 test('slide type radios are named per slide and follow the saved content', () => {
-  const slide = renderSlide({ content: video });
-  const radios = slide.find('input[type="radio"]');
+  const { container, rerender } = renderSlide({ content: video });
+  const radios = container.querySelectorAll('input[type="radio"]');
 
   radios.forEach((radio) =>
-    expect(radio.prop('name')).toBe('slides-0-slideType')
+    expect(radio.getAttribute('name')).toBe('slides-0-slideType')
   );
-  expect(slide.find('input[value="video"]').prop('checked')).toBeTruthy();
+  expect(container.querySelector('input[value="video"]').checked).toBe(true);
 
-  slide.setProps({ fieldValue: { content: { image } } });
-  expect(slide.find('input[value="image"]').prop('checked')).toBeTruthy();
+  rerender(
+    <SlideItem
+      fieldName="slides-0"
+      fieldValue={{ content: { image } }}
+      onUpdateField={jest.fn()}
+      gridUrl="https://media.test"
+      videoBaseUrl="https://video.test"
+    />
+  );
+  expect(container.querySelector('input[value="image"]').checked).toBe(true);
 });
 
 test('changing the slide type is only saved once the new media is picked', () => {
   const onUpdateField = jest.fn();
-  const slide = renderSlide(
+  const { container } = renderSlide(
     { content: { image }, caption: 'Kept' },
     onUpdateField
   );
 
-  slide.find('input[value="video"]').simulate('change');
+  fireEvent.click(container.querySelector('input[value="video"]'));
   expect(onUpdateField).not.toHaveBeenCalled();
-  expect(slide.find('.slide__thumbnail--missing').text()).toBe('No video');
+  expect(container.querySelector('.slide__thumbnail--missing').textContent).toBe('No video');
 
-  slide.find(FormFieldMediaAtomSelect).prop('onUpdateField')({
-    mediaAtomId: 'new-video',
-  });
+  fireEvent.click(container.querySelector('.image-select__button'));
+  window.dispatchEvent(new MessageEvent('message', {
+    origin: 'https://video.test',
+    data: { atomId: 'new-video' },
+  }));
+
   expect(onUpdateField).toHaveBeenCalledWith({
     content: { mediaAtom: { mediaAtomId: 'new-video' } },
     caption: 'Kept',
@@ -144,30 +150,48 @@ test('changing the slide type is only saved once the new media is picked', () =>
 
 test('switching back to the saved slide type restores its media', () => {
   const onUpdateField = jest.fn();
-  const slide = renderSlide({ content: { image } }, onUpdateField);
+  const { container } = renderSlide({ content: { image } }, onUpdateField);
 
-  slide.find('input[value="video"]').simulate('change');
-  slide.find('input[value="image"]').simulate('change');
+  fireEvent.click(container.querySelector('input[value="video"]'));
+  fireEvent.click(container.querySelector('input[value="image"]'));
 
   expect(onUpdateField).toHaveBeenCalledTimes(1);
   expect(onUpdateField).toHaveBeenCalledWith({ content: { image } });
-  expect(slide.find('img.slide__thumbnail').prop('src')).toBe(
+  expect(container.querySelector('img.slide__thumbnail').getAttribute('src')).toBe(
     'https://media.test/140.jpg'
   );
 });
 
 test('new slides are only passed up once they have media', () => {
   const onUpdateField = jest.fn();
-  const slide = renderSlide(undefined, onUpdateField);
-  const captionInput = () => slide.find('.slide__text input').first();
+  const { container } = renderSlide(undefined, onUpdateField);
+  const captionInput = () => container.querySelector('.slide__text input');
 
-  captionInput().simulate('change', { target: { value: 'Draft caption' } });
+  fireEvent.change(captionInput(), { target: { value: 'Draft caption' } });
   expect(onUpdateField).not.toHaveBeenCalled();
-  expect(captionInput().prop('value')).toBe('Draft caption');
+  expect(captionInput().value).toBe('Draft caption');
 
-  slide.find(FormFieldImageSelect).prop('onUpdateField')(image);
-  expect(onUpdateField).toHaveBeenCalledWith({
-    content: { image },
+  fireEvent.click(container.querySelector('.image-select__button'));
+  window.dispatchEvent(new MessageEvent('message', {
+    origin: 'https://media.test',
+    data: {
+      image: { uri: image.mediaId, data: { ...image, metadata: {} } },
+      crop: {
+        data: {
+          specification: { uri: image.mediaId },
+          assets: image.assets.map((a) => ({ ...a, secureUrl: a.file })),
+          master: { ...image.master, secureUrl: image.master.file },
+        },
+      },
+    },
+  }));
+
+  expect(onUpdateField).toHaveBeenCalledWith(expect.objectContaining({
     caption: 'Draft caption',
-  });
+    content: expect.objectContaining({
+      image: expect.objectContaining({
+        mediaId: image.mediaId,
+      }),
+    }),
+  }));
 });

@@ -1,6 +1,6 @@
+import _debounce from 'lodash/fp/debounce';
 import AtomsApi from '../../services/AtomsApi';
 import {logError} from '../../util/logger';
-import _debounce from 'lodash/fp/debounce';
 
 function requestAtomUpdate(atom) {
   return {

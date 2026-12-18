@@ -27,9 +27,9 @@ function getCredit(metadata) {
 
   const getName = (byline, source) => {
     if (byline && source) {
-      if (byline === source) return byline;
-      else return `${byline}/${source}`;
-    } else return byline || source;
+      if (byline === source) {return byline;}
+      else {return `${byline}/${source}`;}
+    } else {return byline || source;}
   };
 
   const name = getName(metadata.byline, metadata.source);

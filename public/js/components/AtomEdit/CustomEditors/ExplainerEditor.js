@@ -1,9 +1,9 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import {ManagedForm, ManagedField} from '../../ManagedEditor';
-import FormFieldTextInput from '../../FormFields/FormFieldTextInput';
-import FormFieldsRichTextEditor from '../../FormFields/FormFieldRichTextEditor';
+import React from 'react';
 import {atomPropType} from '../../../constants/atomPropType';
+import FormFieldsRichTextEditor from '../../FormFields/FormFieldRichTextEditor';
+import FormFieldTextInput from '../../FormFields/FormFieldTextInput';
+import {ManagedField, ManagedForm} from '../../ManagedEditor';
 
 export class ExplainerEditor extends React.Component {
 

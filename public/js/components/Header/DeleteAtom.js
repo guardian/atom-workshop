@@ -1,5 +1,5 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
+import React from 'react';
 import { getStore } from '../../util/storeAccessor';
 
 export default class DeleteAtom extends React.Component {

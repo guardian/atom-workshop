@@ -1,15 +1,10 @@
 import React from 'react';
-import {render} from 'react-dom';
-import { AppContainer } from 'react-hot-loader';
-import {browserHistory} from 'react-router';
-import {syncHistoryWithStore} from 'react-router-redux';
-
+import {createRoot} from 'react-dom/client';
+import {BaseApp} from './BaseApp.js';
 import configurePresence from './util/configurePresence';
 import {configureStore} from './util/store';
 import {setStore} from './util/storeAccessor';
 import {paramStringToObject} from './util/urlParameters';
-
-import {BaseApp} from './BaseApp.js';
 
 import '../styles/main.scss';
 import '@guardian/prosemirror-editor/dist/style.css';
@@ -23,7 +18,6 @@ function extractConfigFromPage() {
 }
 
 const store = configureStore();
-const history = syncHistoryWithStore(browserHistory, store);
 
 const config = extractConfigFromPage();
 const presenceClient = config.presenceEnabled ? configurePresence(config.presenceDomain, config.user) : {};
@@ -51,19 +45,5 @@ store.dispatch({
   receivedAt: Date.now()
 });
 
-const renderComponent = Component => {
-  render(
-    <AppContainer>
-        <Component store={store} history={history}/>
-    </AppContainer>
-  , document.getElementById('react-mount'));
-};
-
-renderComponent(BaseApp);
-
-/* global module:false */
-if (module.hot) {
-  module.hot.accept('./BaseApp', () => {
-    renderComponent(BaseApp);
-  });
-}
+const root = createRoot(document.getElementById('react-mount'));
+root.render(<BaseApp store={store} />);

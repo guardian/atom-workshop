@@ -2,21 +2,20 @@
 
 exports[`Should render 1`] = `
 <div
-  className="form__ group form__group--checkbox--test"
+  class="form__ group form__group--checkbox--test"
 >
   <label
-    className="form__label"
-    htmlFor="test"
+    class="form__label"
+    for="test"
   >
     test
   </label>
   <input
-    checked={true}
-    className="form__checkbox"
+    checked=""
+    class="form__checkbox"
     name="test"
-    onChange={[Function]}
     type="checkbox"
-    value={true}
+    value="true"
   />
 </div>
 `;

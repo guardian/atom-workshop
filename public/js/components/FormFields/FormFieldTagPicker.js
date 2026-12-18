@@ -1,8 +1,8 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import ShowErrors from '../Utilities/ShowErrors';
+import React from 'react';
 import { errorPropType } from '../../constants/errorPropType';
 import {searchTags} from '../../services/capi';
+import ShowErrors from '../Utilities/ShowErrors';
 
 export default class FormFieldTagPicker extends React.Component {
 

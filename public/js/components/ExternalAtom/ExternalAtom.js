@@ -1,9 +1,15 @@
-import React from 'react';
+import _capitalize from 'lodash/fp/capitalize';
 import {PropTypes} from 'prop-types';
+import React from 'react';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import * as externalAtomActions from '../../actions/ExternalAtomActions/getExternalAtom';
 import {atomPropType} from '../../constants/atomPropType.js';
 import {getAtomEditorUrl} from '../../util/atomDataExtractors';
-import _capitalize from 'lodash/fp/capitalize';
 import AtomEditHeader from '../AtomEdit/AtomEditHeader';
+
+
+//REDUX CONNECTIONS
 
 class ExternalAtom extends React.Component {
   static propTypes = {
@@ -51,12 +57,6 @@ class ExternalAtom extends React.Component {
 
   }
 }
-
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import * as externalAtomActions from '../../actions/ExternalAtomActions/getExternalAtom';
 
 function mapStateToProps(state) {
     return {

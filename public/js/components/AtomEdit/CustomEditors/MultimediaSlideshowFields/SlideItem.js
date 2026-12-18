@@ -1,13 +1,13 @@
-import React from 'react';
 import { PropTypes } from 'prop-types';
-import { ManagedForm, ManagedField } from '../../../ManagedEditor';
-import FormFieldImageSelect from '../../../FormFields/FormFieldImageSelect';
-import FormFieldMediaAtomSelect from '../../../FormFields/FormFieldMediaAtomSelect';
-import FormFieldTextInput from '../../../FormFields/FormFieldTextInput';
-import FormFieldRadioButtons from '../../../FormFields/FormFieldRadioButtons';
-import ShowErrors from '../../../Utilities/ShowErrors';
+import React from 'react';
 import { errorPropType } from '../../../../constants/errorPropType';
 import { findSmallestAssetAboveWidth } from '../../../../util/imageHelpers';
+import FormFieldImageSelect from '../../../FormFields/FormFieldImageSelect';
+import FormFieldMediaAtomSelect from '../../../FormFields/FormFieldMediaAtomSelect';
+import FormFieldRadioButtons from '../../../FormFields/FormFieldRadioButtons';
+import FormFieldTextInput from '../../../FormFields/FormFieldTextInput';
+import { ManagedField, ManagedForm } from '../../../ManagedEditor';
+import ShowErrors from '../../../Utilities/ShowErrors';
 import { VideoThumbnail } from './VideoThumbnail';
 
 const SLIDE_TYPE_IMAGE = 'image';
