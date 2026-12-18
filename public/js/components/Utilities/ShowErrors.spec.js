@@ -1,6 +1,6 @@
 import React from 'react';
 import ShowErrors from './ShowErrors';
-import renderer from 'react-test-renderer';
+import {render} from '@testing-library/react';
 
 let errors = [
   {
@@ -14,10 +14,9 @@ let errors = [
 ];
 
 test('it should render', () => {
-  const component = renderer.create(
+  const {container} = render(
     <ShowErrors errors={errors} />
   );
 
-  let tree = component.toJSON();
-  expect(tree).toMatchSnapshot();
+  expect(container.firstChild).toMatchSnapshot();
 });

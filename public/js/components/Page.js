@@ -3,8 +3,6 @@ import {PropTypes} from 'prop-types';
 import Header from './Header/Header';
 import AppMessage from './AppMessage/AppMessage';
 
-import { routerShape } from 'react-router/lib/PropTypes';
-
 class Page extends React.Component {
 
   static propTypes = {
@@ -13,18 +11,20 @@ class Page extends React.Component {
       isEmbedded: PropTypes.bool.isRequired
     }),
     error: PropTypes.string,
-    router: routerShape
+    location: PropTypes.shape({
+      pathname: PropTypes.string.isRequired
+    })
   };
 
   isFindPage() {
-    return this.props.router.isActive("/find");
+    return Boolean(this.props.location && this.props.location.pathname.startsWith('/find'));
   }
 
   render() {
     return (
       <div className={this.props.config.isEmbedded ? "page is-embedded" : "page"}>
         <div className="page__header">
-          <Header router={this.props.router} isFindPage={this.isFindPage()} />
+          <Header isFindPage={this.isFindPage()} />
           <AppMessage error={this.props.error} />
         </div>
         <div className="page__content">

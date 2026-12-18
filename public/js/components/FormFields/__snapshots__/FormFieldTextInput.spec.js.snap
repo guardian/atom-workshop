@@ -2,18 +2,17 @@
 
 exports[`Should render 1`] = `
 <div
-  className="form__row"
+  class="form__row"
 >
   <label
-    className="form__label"
-    htmlFor="test"
+    class="form__label"
+    for="test"
   >
     test
   </label>
   <input
-    className="form__field "
+    class="form__field "
     id="test"
-    onChange={[Function]}
     placeholder=""
     type="text"
     value="test"

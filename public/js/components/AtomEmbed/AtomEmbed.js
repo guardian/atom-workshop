@@ -2,7 +2,7 @@ import React from 'react';
 import {PropTypes} from 'prop-types';
 import { atomPropType } from '../../constants/atomPropType.js';
 import copy from 'copy-to-clipboard';
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 import Workflow from '../Workflow/Workflow';
 import { doesAtomTypeRequireTagging } from '../../constants/atomData';
 

@@ -1,4 +1,4 @@
-import {browserHistory} from 'react-router';
+import {getRouter} from '../../util/router';
 
 import AtomsApi from '../../services/AtomsApi';
 import {logError} from '../../util/logger';
@@ -36,7 +36,10 @@ export function createAtom(atomType, atomInfo) {
         .then(res => res.json())
         .then(atom => {
           dispatch(receiveAtomCreate(atom));
-          browserHistory.push(`/atoms/${atom.atomType}/${atom.id}/edit`);
+          const router = getRouter();
+          if (router) {
+            router.navigate(`/atoms/${atom.atomType}/${atom.id}/edit`);
+          }
         })
         .catch(error => dispatch(errorCreatingAtom(error)));
   };

@@ -4,7 +4,7 @@ import {atomPropType} from '../../constants/atomPropType.js';
 import {getTitleForAtom, isAtomWorkshopEditable} from '../../util/atomDataExtractors';
 import {getAtomByType} from '../../constants/atomData';
 import publishState from '../../util/publishState';
-import {Link} from 'react-router';
+import {Link} from 'react-router-dom';
 import _capitalize from 'lodash/fp/capitalize';
 import distanceInWordsToNow from 'date-fns/distance_in_words_to_now';
 

@@ -2,19 +2,16 @@
 
 exports[`Should render contents when open 1`] = `
 <div
-  className="modal"
-  onClick={[Function]}
+  class="modal"
 >
   <div
-    className="modal__content"
-    onClick={[Function]}
+    class="modal__content"
   >
     <div
-      className="modal__content__header"
+      class="modal__content__header"
     >
       <button
-        className="i-cross modal__dismiss"
-        onClick={[Function]}
+        class="i-cross modal__dismiss"
       >
         Close
       </button>
