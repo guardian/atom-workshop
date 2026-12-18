@@ -11,9 +11,8 @@ supply the template yourself.
 ./scripts/test-smoke.sh
 ```
 
-The default candidate is `target/atom-workshop_1.0_all.deb` in this repository.
-If it is missing, the script builds it using Yarn, the Node version in
-[`.nvmrc`](../.nvmrc), and sbt. If it already exists, the script reuses it.
+With no argument, the script builds `target/atom-workshop_1.0_all.deb` from the
+current checkout using Yarn, the Node version in [`.nvmrc`](../.nvmrc), and sbt.
 Pass an explicit path to test a downloaded CI package or another candidate.
 Explicit package paths and `SMOKE_TEMPLATE` overrides can be absolute or
 relative to the directory you invoke the script from. The package and template

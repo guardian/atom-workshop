@@ -6,13 +6,13 @@ if (( $# > 1 )); then
   exit 2
 fi
 
-repo_root=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+repo_root=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 package=${1-"$repo_root/target/atom-workshop_1.0_all.deb"}
 if [[ $package != /* ]]; then
   package="$PWD/$package"
 fi
 
-if (( $# == 0 )) && [[ ! -f $package ]]; then
+if (( $# == 0 )); then
   echo "Building smoke package: $package"
   (
     cd -- "$repo_root"
@@ -22,8 +22,8 @@ if (( $# == 0 )) && [[ ! -f $package ]]; then
   )
 fi
 
-if [[ ! -f $package ]]; then
-  echo "Package not found: $package" >&2
+if [[ ! -f $package || ! -r $package || ! -s $package ]]; then
+  echo "Package is not a readable, nonempty file: $package" >&2
   exit 2
 fi
 
