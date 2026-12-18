@@ -1,7 +1,7 @@
-import React from 'react';
-import {PropTypes} from 'prop-types';
-import {atomPropType} from '../../constants/atomPropType.js';
 import copy from 'copy-to-clipboard';
+import {PropTypes} from 'prop-types';
+import React from 'react';
+import {atomPropType} from '../../constants/atomPropType.js';
 
 class CopyUrlButton extends React.Component {
 

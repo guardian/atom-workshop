@@ -1,16 +1,15 @@
-import React from 'react';
-import {PropTypes} from 'prop-types';
-import { atomPropType } from '../../constants/atomPropType';
-import {
-  fetchTargetsForAtomPath,
-  deleteTarget,
-} from '../../services/TargetingApi';
 import distanceInWordsToNow from 'date-fns/distance_in_words_to_now';
-
-import CreateTargetForm from './CreateTargetForm';
+import {PropTypes} from 'prop-types';
+import React from 'react';
 import { connect } from 'react-redux';
 import { updateFormErrors } from '../../actions/FormErrorActions/updateFormErrors';
 import { doesAtomTypeRequireTagging } from '../../constants/atomData';
+import { atomPropType } from '../../constants/atomPropType';
+import {
+  deleteTarget,
+  fetchTargetsForAtomPath,
+} from '../../services/TargetingApi';
+import CreateTargetForm from './CreateTargetForm';
 
 const taggingRequiredError = {
   title: 'required',

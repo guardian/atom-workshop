@@ -1,6 +1,6 @@
+import {fireEvent, render} from '@testing-library/react';
 import React from 'react';
 import Modal from './Modal';
-import {render, fireEvent} from '@testing-library/react';
 
 test('Should render null when closed', () => {
   const {container} = render(

@@ -1,9 +1,9 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import FormFieldImageSelect from '../../FormFields/FormFieldImageSelect';
-import {QAItem} from './QAndAFields/QAItem';
-import {ManagedField, ManagedForm} from '../../ManagedEditor';
+import React from 'react';
 import {atomPropType} from '../../../constants/atomPropType';
+import FormFieldImageSelect from '../../FormFields/FormFieldImageSelect';
+import {ManagedField, ManagedForm} from '../../ManagedEditor';
+import {QAItem} from './QAndAFields/QAItem';
 
 
 export class QAndAEditor extends React.Component {

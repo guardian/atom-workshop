@@ -1,12 +1,17 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
+import React from 'react';
+import { connect } from 'react-redux';
 import {Link} from 'react-router-dom';
+import { bindActionCreators } from 'redux';
+import * as createAtomActions from '../../actions/AtomActions/createAtom.js';
 import {getAtomByType, isAtomTypeEditable} from '../../constants/atomData';
 import {AtomTypeCard} from '../AtomTypeCard/AtomTypeCard.js';
-import FormFieldTextInput from '../FormFields/FormFieldTextInput';
 import FormFieldArrayWrapper from '../FormFields/FormFieldArrayWrapper';
 import FormFieldTagPicker from '../FormFields/FormFieldTagPicker';
+import FormFieldTextInput from '../FormFields/FormFieldTextInput';
 import AtomCreateExternalApp from './AtomCreateExternalApp';
+
+//REDUX CONNECTIONS
 
 class AtomCreateGenericInfo extends React.Component {
 
@@ -94,11 +99,6 @@ class AtomCreateGenericInfo extends React.Component {
     );
   }
 }
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import * as createAtomActions from '../../actions/AtomActions/createAtom.js';
 
 function mapStateToProps(state) {
   return {

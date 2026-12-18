@@ -1,7 +1,6 @@
 import {applyMiddleware, compose, createStore} from 'redux';
 import thunkMiddleware from 'redux-thunk';
 import {rootReducer} from '../reducers/rootReducer.js';
-
 import {
   updateUrlFromStateChangeMiddleware
 } from './storeMiddleware.js';
@@ -17,7 +16,6 @@ export function configureStore() {
     )
   );
 
-  /* globals module:false */
   if (module.hot) {
     module.hot.accept('../reducers/rootReducer.js', () => {
         store.replaceReducer(rootReducer);

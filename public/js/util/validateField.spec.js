@@ -1,5 +1,5 @@
-import validateField from './validateField';
 import FieldError from '../constants/FieldError';
+import validateField from './validateField';
 
 test('Should return no errors', () => {
   let fieldValue = 'test',

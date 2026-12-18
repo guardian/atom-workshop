@@ -1,12 +1,12 @@
-import React from 'react';
+import distanceInWordsToNow from 'date-fns/distance_in_words_to_now';
+import _capitalize from 'lodash/fp/capitalize';
 import {PropTypes} from 'prop-types';
+import React from 'react';
+import {Link} from 'react-router-dom';
+import {getAtomByType} from '../../constants/atomData';
 import {atomPropType} from '../../constants/atomPropType.js';
 import {getTitleForAtom, isAtomWorkshopEditable} from '../../util/atomDataExtractors';
-import {getAtomByType} from '../../constants/atomData';
 import publishState from '../../util/publishState';
-import {Link} from 'react-router-dom';
-import _capitalize from 'lodash/fp/capitalize';
-import distanceInWordsToNow from 'date-fns/distance_in_words_to_now';
 
 export default class AtomListItem extends React.Component {
 
@@ -20,13 +20,13 @@ export default class AtomListItem extends React.Component {
     };
 
     getUserString = (changeRecord) => {
-        if (!changeRecord || !changeRecord.user) return 'unknown';
-        if (!changeRecord.user.firstName || !changeRecord.user.lastName) return changeRecord.user.email;
+        if (!changeRecord || !changeRecord.user) {return 'unknown';}
+        if (!changeRecord.user.firstName || !changeRecord.user.lastName) {return changeRecord.user.email;}
         return `${changeRecord.user.firstName} ${changeRecord.user.lastName}`;
     };
 
     getDateString = (changeRecord) => {
-        if (!changeRecord) return 'unknown';
+        if (!changeRecord) {return 'unknown';}
         const date = new Date(changeRecord.date);
         return distanceInWordsToNow(date);
     };

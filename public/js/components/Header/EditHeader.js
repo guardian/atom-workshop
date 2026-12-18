@@ -1,16 +1,22 @@
-import React from 'react';
-import {PropTypes} from 'prop-types';
-import { Link } from 'react-router-dom';
-
-import { atomPropType } from '../../constants/atomPropType';
-import publishState from '../../util/publishState';
-import PresenceIndicator from '../Utilities/PresenceIndicator';
-import { saveStateVals } from '../../constants/saveStateVals';
 import distanceInWords from 'date-fns/distance_in_words';
-import DeleteAtom from './DeleteAtom';
+import {PropTypes} from 'prop-types';
+import React from 'react';
+import { connect } from 'react-redux';
+import { Link } from 'react-router-dom';
+import { bindActionCreators } from 'redux';
+import * as deleteAtomActions from '../../actions/AtomActions/deleteAtom.js';
+import * as publishAtomActions from '../../actions/AtomActions/publishAtom.js';
+import * as takeDownAtomActions from '../../actions/AtomActions/takeDownAtom.js';
+import { atomPropType } from '../../constants/atomPropType';
+import { saveStateVals } from '../../constants/saveStateVals';
 import flattenFormErrors from '../../util/flattenFormErrors';
-import HoverExpander from '../Utilities/HoverExpander';
+import publishState from '../../util/publishState';
 import List from '../List/List';
+import HoverExpander from '../Utilities/HoverExpander';
+import PresenceIndicator from '../Utilities/PresenceIndicator';
+import DeleteAtom from './DeleteAtom';
+
+//REDUX CONNECTIONS
 
 class EditHeader extends React.Component {
   static propTypes = {
@@ -178,13 +184,6 @@ class EditHeader extends React.Component {
     return false;
   }
 }
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import * as publishAtomActions from '../../actions/AtomActions/publishAtom.js';
-import * as takeDownAtomActions from '../../actions/AtomActions/takeDownAtom.js';
-import * as deleteAtomActions from '../../actions/AtomActions/deleteAtom.js';
 
 function mapStateToProps(state) {
   return {

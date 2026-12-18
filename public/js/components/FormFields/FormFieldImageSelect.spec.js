@@ -1,6 +1,6 @@
+import {render} from '@testing-library/react';
 import React from 'react';
 import FormFieldImageSelect from './FormFieldImageSelect';
-import {render} from '@testing-library/react';
 
 const gridUrl = "https://media.test.dev-gutools.co.uk";
 

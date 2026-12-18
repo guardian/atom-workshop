@@ -1,7 +1,7 @@
 export default function formErrors(state = {}, action) {
 
   switch (action.type) {
-    /* eslint-disable no-case-declarations */
+    /* eslint-disable no-case-declarations -- legacy reducer switch case */
     case 'FORM_ERRORS_UPDATE_REQUEST':
       const formName = Object.keys(action.error)[0];
       const newFormErrors = action.error[formName];

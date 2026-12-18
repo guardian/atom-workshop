@@ -1,7 +1,7 @@
-import {getRouter} from '../../util/router';
 
 import AtomsApi from '../../services/AtomsApi';
 import {logError} from '../../util/logger';
+import {getRouter} from '../../util/router';
 
 function requestAtomCreate(atomType) {
   return {

@@ -21,7 +21,7 @@ export const isHttpsUrl = value => {
     return Promise.resolve(true);
 
   }
-  catch (e) {
+  catch {
     const error = new FieldError('not-url', 'Not a valid url');
     return Promise.resolve(error);
   }

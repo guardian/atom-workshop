@@ -1,19 +1,26 @@
-import React from 'react';
 import { PropTypes } from 'prop-types';
-import { CTAEditor } from './CustomEditors/CTAEditor';
-import { QAndAEditor } from './CustomEditors/QAndAEditor';
-import { GuideEditor } from './CustomEditors/GuideEditor';
-import { ProfileEditor } from './CustomEditors/ProfileEditor';
-import { TimelineEditor } from './CustomEditors/TimelineEditor';
-import { ExplainerEditor } from './CustomEditors/ExplainerEditor';
-import { CommonsDivisionEditor } from './CustomEditors/CommonsDivisionEditor';
-import { AudioEditor } from './CustomEditors/AudioEditor';
-import { MultimediaSlideshowEditor } from './CustomEditors/MultimediaSlideshowEditor';
-import EmbeddedAtomPick from './EmbeddedAtomPick';
-import { subscribeToPresence, enterPresence } from '../../services/presence';
-import AtomEditHeader from './AtomEditHeader';
+import React from 'react';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import * as publishAtomActions from '../../actions/AtomActions/publishAtom.js';
+import * as updateAtomActions from '../../actions/AtomActions/updateAtom.js';
+import * as updateFormErrors from '../../actions/FormErrorActions/updateFormErrors.js';
 import { atomPropType } from '../../constants/atomPropType';
+import { enterPresence, subscribeToPresence } from '../../services/presence';
 import { logError } from '../../util/logger';
+import AtomEditHeader from './AtomEditHeader';
+import { AudioEditor } from './CustomEditors/AudioEditor';
+import { CommonsDivisionEditor } from './CustomEditors/CommonsDivisionEditor';
+import { CTAEditor } from './CustomEditors/CTAEditor';
+import { ExplainerEditor } from './CustomEditors/ExplainerEditor';
+import { GuideEditor } from './CustomEditors/GuideEditor';
+import { MultimediaSlideshowEditor } from './CustomEditors/MultimediaSlideshowEditor';
+import { ProfileEditor } from './CustomEditors/ProfileEditor';
+import { QAndAEditor } from './CustomEditors/QAndAEditor';
+import { TimelineEditor } from './CustomEditors/TimelineEditor';
+import EmbeddedAtomPick from './EmbeddedAtomPick';
+
+//REDUX CONNECTIONS
 
 class AtomEdit extends React.Component {
   static propTypes = {
@@ -176,13 +183,6 @@ class AtomEdit extends React.Component {
     );
   }
 }
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import * as updateAtomActions from '../../actions/AtomActions/updateAtom.js';
-import * as publishAtomActions from '../../actions/AtomActions/publishAtom.js';
-import * as updateFormErrors from '../../actions/FormErrorActions/updateFormErrors.js';
 
 function mapStateToProps(state) {
   return {

@@ -1,6 +1,6 @@
+import {fireEvent, render} from '@testing-library/react';
 import React from 'react';
 import FormFieldCheckbox from './FormFieldCheckbox';
-import {render, fireEvent} from '@testing-library/react';
 
 let fieldLabel = 'test',
     fieldName = 'test',

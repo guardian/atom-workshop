@@ -1,7 +1,6 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
-
-import {getNonEditableAtomTypes, snippetAtomTypes, editableNonSnippetAtomTypes, experimentalAtomTypes} from '../../constants/atomData';
+import {editableNonSnippetAtomTypes, experimentalAtomTypes, getNonEditableAtomTypes, snippetAtomTypes} from '../../constants/atomData';
 import {AtomTypeCard} from '../AtomTypeCard/AtomTypeCard';
 
 

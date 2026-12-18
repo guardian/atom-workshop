@@ -1,9 +1,9 @@
+import moment from 'moment';
 import React from 'react';
 import {CommonsDivisionPropType} from '../../actions/ParliamentActions/getLatestCommonsDivisions.js';
 import {atomPropType} from '../../constants/atomPropType';
 import AtomsApi from '../../services/AtomsApi';
 import {commonsDivision} from '../../services/Parliament';
-import moment from 'moment';
 
 const StatusTypes = {
   DISPLAY: "DISPLAY",               //display either "Create atom" button or "Edit atom" link
@@ -29,12 +29,12 @@ class CommonsDivision extends React.Component {
   compareSecondNames = (a, b) => a.split(" ").pop() > b.split(" ").pop();
   insertMP(mp, arr, start, end) {
     if (start >= end) {
-      if (arr[start] && this.compareSecondNames(mp.name, arr[start].name)) arr.splice(start+1, 0, mp);
-      else arr.splice(start, 0, mp);
+      if (arr[start] && this.compareSecondNames(mp.name, arr[start].name)) {arr.splice(start+1, 0, mp);}
+      else {arr.splice(start, 0, mp);}
     } else {
       const pivot = Math.floor((start + end) / 2);
-      if (this.compareSecondNames(mp.name, arr[pivot].name)) this.insertMP(mp, arr, pivot+1, end);
-      else this.insertMP(mp, arr, start, pivot-1);
+      if (this.compareSecondNames(mp.name, arr[pivot].name)) {this.insertMP(mp, arr, pivot+1, end);}
+      else {this.insertMP(mp, arr, start, pivot-1);}
     }
   }
 
@@ -74,8 +74,8 @@ class CommonsDivision extends React.Component {
           party: this.cleanPartyName(vote.memberParty)
         };
 
-        if (type === "AyeVote") this.insertMP(mp, division.votes.ayes, 0, division.votes.ayes.length-1);
-        else if (type === "NoVote") this.insertMP(mp, division.votes.noes, 0, division.votes.noes.length-1);
+        if (type === "AyeVote") {this.insertMP(mp, division.votes.ayes, 0, division.votes.ayes.length-1);}
+        else if (type === "NoVote") {this.insertMP(mp, division.votes.noes, 0, division.votes.noes.length-1);}
       });
 
       this.setState(Object.assign({}, this.state, {

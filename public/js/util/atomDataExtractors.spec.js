@@ -1,8 +1,8 @@
 import {
-  getTitleForAtom,
+  getAtomEditorUrl,
   getAtomTypeForAtom,
-  isAtomWorkshopEditable,
-  getAtomEditorUrl
+  getTitleForAtom,
+  isAtomWorkshopEditable
 } from './atomDataExtractors';
 
 jest.mock('./storeAccessor');

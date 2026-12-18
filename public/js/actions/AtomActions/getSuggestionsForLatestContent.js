@@ -1,10 +1,10 @@
+import {PropTypes} from 'prop-types';
+import {atomPropType} from '../../constants/atomPropType.js';
+import AtomsApi from '../../services/AtomsApi';
 import {getTagsForContent} from '../../services/capi';
 import {mostViewed} from '../../services/ophan';
 import {fetchTargetsForTags} from '../../services/TargetingApi';
-import AtomsApi from '../../services/AtomsApi';
-import {atomPropType} from '../../constants/atomPropType.js';
 import {logError} from '../../util/logger';
-import {PropTypes} from 'prop-types';
 
 function requestSuggestionsForLatestContent() {
   return {
@@ -62,7 +62,7 @@ function getAtomUrlToAtom(targets) {
     .then(atoms => {
       const atomUrlToAtom = {};
       atoms.forEach(atom => {
-        if (isSnippet(atom.atomType)) atomUrlToAtom[atom.url] = atom;
+        if (isSnippet(atom.atomType)) {atomUrlToAtom[atom.url] = atom;}
       });
       return atomUrlToAtom;
     });

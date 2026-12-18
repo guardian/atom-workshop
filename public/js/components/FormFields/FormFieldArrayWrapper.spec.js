@@ -1,6 +1,6 @@
+import {render} from '@testing-library/react';
 import React from 'react';
 import FormFieldArrayWrapper from './FormFieldArrayWrapper';
-import {render} from '@testing-library/react';
 
 const Child = () => <div className="child" />;
 

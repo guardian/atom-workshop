@@ -1,15 +1,21 @@
-import React from 'react';
-import {PropTypes} from 'prop-types';
 import _isEqual from 'lodash/fp/isEqual';
-
+import {PropTypes} from 'prop-types';
+import React from 'react';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import * as getAtomListActions from '../../actions/AtomListActions/getAtomList';
+import * as updateQueryParamsActions from '../../actions/QueryParamsActions/updateQueryParams';
 import {allAtomTypes} from '../../constants/atomData';
 import {getAtomByType} from '../../constants/atomData';
 import {searchParams} from '../../constants/queryParams';
-import {ManagedField} from '../ManagedEditor';
-import SearchTextInput from '../FormFields/SearchFields/SearchTextInput';
+import AtomListItem from '../AtomListItem/AtomListItem';
 import SearchCheckboxGroup from '../FormFields/SearchFields/SearchCheckboxGroup';
 import SearchSelectBox from '../FormFields/SearchFields/SearchSelectBox';
-import AtomListItem from '../AtomListItem/AtomListItem';
+import SearchTextInput from '../FormFields/SearchFields/SearchTextInput';
+import {ManagedField} from '../ManagedEditor';
+
+
+//REDUX CONNECTIONS
 
 
 class AtomList extends React.Component {
@@ -92,13 +98,6 @@ class AtomList extends React.Component {
     );
   }
 }
-
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import * as getAtomListActions from '../../actions/AtomListActions/getAtomList';
-import * as updateQueryParamsActions from '../../actions/QueryParamsActions/updateQueryParams';
 
 function mapStateToProps(state) {
   return {

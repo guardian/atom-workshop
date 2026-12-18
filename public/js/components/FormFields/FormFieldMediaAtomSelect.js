@@ -1,9 +1,9 @@
-import React from 'react';
 import { PropTypes } from 'prop-types';
-import Modal from '../Utilities/Modal';
-import ShowErrors from '../Utilities/ShowErrors';
+import React from 'react';
 import { errorPropType } from '../../constants/errorPropType';
 import { logInfo } from '../../util/logger';
+import Modal from '../Utilities/Modal';
+import ShowErrors from '../Utilities/ShowErrors';
 
 const mediaAtomPropType = PropTypes.shape({
   mediaAtomId: PropTypes.string.isRequired,

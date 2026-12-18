@@ -1,8 +1,12 @@
-import React from 'react';
-import {PropTypes} from 'prop-types';
-import {atomPropType} from '../../constants/atomPropType';
 import distanceInWordsToNow from 'date-fns/distance_in_words_to_now';
-import {FrontendIcon, ComposerIcon, ViewerIcon} from '../../util/icons.js';
+import {PropTypes} from 'prop-types';
+import React from 'react';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import * as getAtomUsagesActions from '../../actions/AtomActions/getAtomUsages.js';
+import * as getSuggestedContentActions from '../../actions/AtomActions/getSuggestedContent.js';
+import {atomPropType} from '../../constants/atomPropType';
+import {ComposerIcon, FrontendIcon, ViewerIcon} from '../../util/icons.js';
 
 class AtomStats extends React.Component {
   static propTypes = {
@@ -100,13 +104,6 @@ class AtomStats extends React.Component {
     );
   }
 }
-
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import * as getAtomUsagesActions from '../../actions/AtomActions/getAtomUsages.js';
-import * as getSuggestedContentActions from '../../actions/AtomActions/getSuggestedContent.js';
 
 function mapStateToProps(state) {
   return {

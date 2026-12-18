@@ -1,5 +1,10 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
+import React from 'react';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import * as cancel from '../../../actions/SearchSuggestionsActions/cancel.js';
+import * as search from '../../../actions/SearchSuggestionsActions/search.js';
+import * as update from '../../../actions/SearchSuggestionsActions/update.js';
 import SearchTextInput from './SearchTextInput';
 
 class SearchSuggestions extends React.Component {
@@ -94,13 +99,6 @@ class SearchSuggestions extends React.Component {
     );
   }
 }
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import * as cancel from '../../../actions/SearchSuggestionsActions/cancel.js';
-import * as search from '../../../actions/SearchSuggestionsActions/search.js';
-import * as update from '../../../actions/SearchSuggestionsActions/update.js';
 
 function mapStateToProps(state, props) {
   return state.searchSuggestions[props.id] ? {

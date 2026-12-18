@@ -1,7 +1,6 @@
 import _isEqual from 'lodash/isEqual';
-
-import {objectToParamString} from './urlParameters';
 import {getRouter} from './router';
+import {objectToParamString} from './urlParameters';
 
 export const updateUrlFromStateChangeMiddleware = ({getState}) => (next) => (action) => {
   const prevState = getState();

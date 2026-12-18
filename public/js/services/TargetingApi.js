@@ -1,5 +1,5 @@
-import { pandaFetch } from './pandaFetch';
 import {getStore} from '../util/storeAccessor';
+import { pandaFetch } from './pandaFetch';
 
 //expect atomPath in format atom/${AtomType}/${AtomId}
 export const fetchTargetsForAtomPath = (atomPath) => {

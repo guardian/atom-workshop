@@ -1,11 +1,11 @@
-import React from "react";
 import {PropTypes} from "prop-types";
-import { ManagedForm, ManagedField } from "../../../ManagedEditor";
-import FormFieldTextInput from "../../../FormFields/FormFieldTextInput";
-import FormFieldsRichTextEditor from "../../../FormFields/FormFieldRichTextEditor";
-import ShowErrors from "../../../Utilities/ShowErrors";
+import React from "react";
 import { errorPropType } from "../../../../constants/errorPropType";
-import { wordLimits, tooLongMsg } from "../../../../util/wordLimits";
+import { tooLongMsg, wordLimits } from "../../../../util/wordLimits";
+import FormFieldsRichTextEditor from "../../../FormFields/FormFieldRichTextEditor";
+import FormFieldTextInput from "../../../FormFields/FormFieldTextInput";
+import { ManagedField, ManagedForm } from "../../../ManagedEditor";
+import ShowErrors from "../../../Utilities/ShowErrors";
 
 export class GuideItem extends React.Component {
   static propTypes = {

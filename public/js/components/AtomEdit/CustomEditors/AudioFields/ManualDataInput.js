@@ -1,10 +1,10 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import {ManagedForm, ManagedField} from '../../../ManagedEditor';
-import FormFieldTextInput from '../../../FormFields/FormFieldTextInput';
-import FormFieldNumericInput from '../../../FormFields/FormFieldNumericInput';
-import {isHttpsUrl} from "../../../../util/validators";
+import React from 'react';
 import {atomPropType} from "../../../../constants/atomPropType";
+import {isHttpsUrl} from "../../../../util/validators";
+import FormFieldNumericInput from '../../../FormFields/FormFieldNumericInput';
+import FormFieldTextInput from '../../../FormFields/FormFieldTextInput';
+import {ManagedField, ManagedForm} from '../../../ManagedEditor';
 
 
 export class ManualDataInput extends React.Component {

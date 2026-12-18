@@ -1,5 +1,5 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
+import React from 'react';
 import {errorPropType} from '../../constants/errorPropType';
 
 export default class ShowErrors extends React.Component {

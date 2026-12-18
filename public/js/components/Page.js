@@ -1,7 +1,10 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import Header from './Header/Header';
+import React from 'react';
+import { connect } from 'react-redux';
 import AppMessage from './AppMessage/AppMessage';
+import Header from './Header/Header';
+
+//REDUX CONNECTIONS
 
 class Page extends React.Component {
 
@@ -34,9 +37,6 @@ class Page extends React.Component {
     );
   }
 }
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
 
 function mapStateToProps(state) {
   return {

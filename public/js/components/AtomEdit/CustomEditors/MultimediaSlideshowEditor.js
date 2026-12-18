@@ -1,10 +1,10 @@
-import React from 'react';
 import { PropTypes } from 'prop-types';
-import FormFieldTextInput from '../../FormFields/FormFieldTextInput';
-import FormFieldArrayWrapper from '../../FormFields/FormFieldArrayWrapper';
-import { SlideItem } from './MultimediaSlideshowFields/SlideItem';
-import { ManagedField, ManagedForm } from '../../ManagedEditor';
+import React from 'react';
 import { atomPropType } from '../../../constants/atomPropType';
+import FormFieldArrayWrapper from '../../FormFields/FormFieldArrayWrapper';
+import FormFieldTextInput from '../../FormFields/FormFieldTextInput';
+import { ManagedField, ManagedForm } from '../../ManagedEditor';
+import { SlideItem } from './MultimediaSlideshowFields/SlideItem';
 
 const MAX_SLIDES = 10;
 

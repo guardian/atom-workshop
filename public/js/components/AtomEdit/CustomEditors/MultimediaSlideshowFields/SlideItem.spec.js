@@ -1,7 +1,7 @@
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import React from 'react';
-import { render, fireEvent, waitFor } from '@testing-library/react';
-import { SlideItem } from './SlideItem';
 import { fetchCapiAtom } from '../../../../services/capi';
+import { SlideItem } from './SlideItem';
 
 // A factory, as the real module pulls in panda-session, which Jest can't parse.
 jest.mock('../../../../services/capi', () => ({

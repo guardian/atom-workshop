@@ -1,5 +1,5 @@
-import React from 'react';
 import { PropTypes } from 'prop-types';
+import React from 'react';
 import { fetchCapiAtom } from '../../../../services/capi';
 import { findSmallestAssetAboveWidth } from '../../../../util/imageHelpers';
 import { logError } from '../../../../util/logger';

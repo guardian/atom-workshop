@@ -1,23 +1,21 @@
-import React from 'react';
+import _isEqual from 'lodash/isEqual';
 import {PropTypes} from 'prop-types';
+import React from 'react';
 import {Provider} from 'react-redux';
 import {createBrowserRouter, Navigate, Outlet, RouterProvider, useLocation, useParams} from 'react-router-dom';
-
-import Page from './components/Page';
-import {AtomCreateTypeSelect} from './components/AtomCreate/AtomCreateTypeSelect';
 import AtomCreateGenericInfo from './components/AtomCreate/AtomCreateGenericInfo';
+import {AtomCreateTypeSelect} from './components/AtomCreate/AtomCreateTypeSelect';
 import AtomEdit from './components/AtomEdit/AtomEdit';
-import AtomStats from './components/AtomStats/AtomStats';
 import AtomList from './components/AtomList/AtomList';
-import ExternalAtom from './components/ExternalAtom/ExternalAtom';
 import AtomRoot from './components/AtomRoot/AtomRoot';
-import ContentSuggestions from './components/ContentSuggestions/ContentSuggestions';
+import AtomStats from './components/AtomStats/AtomStats';
 import CommonsDivisions from './components/CommonsDivisions/CommonsDivisions';
-
+import ContentSuggestions from './components/ContentSuggestions/ContentSuggestions';
+import ExternalAtom from './components/ExternalAtom/ExternalAtom';
+import Page from './components/Page';
 import {loadToolsAuditPixel} from './tools-audit-pixel';
 import {setRouter} from './util/router';
 import {paramStringToObject} from './util/urlParameters';
-import _isEqual from 'lodash/isEqual';
 
 function withRouteParams(Component, passOutlet = false) {
   return function RouteWrapper() {

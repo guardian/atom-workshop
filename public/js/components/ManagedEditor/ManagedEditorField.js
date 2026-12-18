@@ -1,7 +1,7 @@
-import React from 'react';
-import {PropTypes} from 'prop-types';
 import _get from 'lodash/fp/get';
 import _set from 'lodash/fp/set';
+import {PropTypes} from 'prop-types';
+import React from 'react';
 import validateField from '../../util/validateField';
 
 export class ManagedField extends React.Component {

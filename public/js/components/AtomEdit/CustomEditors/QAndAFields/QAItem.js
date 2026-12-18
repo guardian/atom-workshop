@@ -1,8 +1,8 @@
-import React from "react";
 import {PropTypes} from "prop-types";
-import { ManagedForm, ManagedField } from "../../../ManagedEditor";
+import React from "react";
+import { tooLongMsg, wordLimits } from "../../../../util/wordLimits";
 import FormFieldsRichTextEditor from "../../../FormFields/FormFieldRichTextEditor";
-import { wordLimits, tooLongMsg } from "../../../../util/wordLimits";
+import { ManagedField, ManagedForm } from "../../../ManagedEditor";
 
 export class QAItem extends React.Component {
   static propTypes = {

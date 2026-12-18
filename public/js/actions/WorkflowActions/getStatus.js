@@ -1,6 +1,6 @@
+import {WorkflowStatus} from '../../constants/workflow';
 import WorkflowApi from '../../services/WorkflowApi';
 import {logError} from '../../util/logger';
-import {WorkflowStatus} from '../../constants/workflow';
 
 
 function requestWorkflowStatus() {

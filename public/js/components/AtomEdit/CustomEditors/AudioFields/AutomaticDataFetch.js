@@ -1,12 +1,10 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import {ManualDataInput} from "./ManualDataInput";
-
-//REDUX CONNECTIONS
+import React from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { getAudioPageData } from '../../../../actions/AtomActions/getAudioPageData.js';
 import {atomPropType} from "../../../../constants/atomPropType";
+import {ManualDataInput} from "./ManualDataInput";
 
 
 class AutomaticDataFetch extends React.Component {

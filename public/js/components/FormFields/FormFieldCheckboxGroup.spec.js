@@ -1,6 +1,6 @@
+import {render} from '@testing-library/react';
 import React from 'react';
 import FormFieldCheckboxGroup from './FormFieldCheckboxGroup';
-import {render} from '@testing-library/react';
 
 let fieldLabel = 'test',
     fieldName = 'test',

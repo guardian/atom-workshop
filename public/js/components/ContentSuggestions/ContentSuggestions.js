@@ -1,8 +1,11 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
-import CopyUrlButton from './CopyUrlButton';
-import {FrontendIcon, ComposerIcon, ViewerIcon} from '../../util/icons.js';
+import React from 'react';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
 import {SuggestedAtomsPropType} from '../../actions/AtomActions/getSuggestionsForLatestContent.js';
+import * as getSuggestionsForLatestContent from '../../actions/AtomActions/getSuggestionsForLatestContent.js';
+import {ComposerIcon, FrontendIcon, ViewerIcon} from '../../util/icons.js';
+import CopyUrlButton from './CopyUrlButton';
 
 class ContentSuggestions extends React.Component {
 
@@ -108,11 +111,6 @@ class ContentSuggestions extends React.Component {
     );
   }
 }
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import * as getSuggestionsForLatestContent from '../../actions/AtomActions/getSuggestionsForLatestContent.js';
 
 function mapStateToProps(state) {
   return {

@@ -1,12 +1,10 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
-
+import {BaseApp} from './BaseApp.js';
 import configurePresence from './util/configurePresence';
 import {configureStore} from './util/store';
 import {setStore} from './util/storeAccessor';
 import {paramStringToObject} from './util/urlParameters';
-
-import {BaseApp} from './BaseApp.js';
 
 import '../styles/main.scss';
 import '@guardian/prosemirror-editor/dist/style.css';

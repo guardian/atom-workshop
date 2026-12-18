@@ -1,8 +1,8 @@
-import { pandaFetch } from './pandaFetch';
-import {getStore} from '../util/storeAccessor';
 import _ from 'lodash';
-import getProductionOffice from '../util/getProductionOffice';
 import moment from 'moment';
+import getProductionOffice from '../util/getProductionOffice';
+import {getStore} from '../util/storeAccessor';
+import { pandaFetch } from './pandaFetch';
 
 function getWorkflowUrl() { return getStore().getState().config.workflowUrl; }
 

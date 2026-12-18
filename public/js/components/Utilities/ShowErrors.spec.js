@@ -1,6 +1,6 @@
+import {render} from '@testing-library/react';
 import React from 'react';
 import ShowErrors from './ShowErrors';
-import {render} from '@testing-library/react';
 
 let errors = [
   {

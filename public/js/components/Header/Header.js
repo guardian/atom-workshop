@@ -1,10 +1,12 @@
-import React from 'react';
 import {PropTypes} from 'prop-types';
+import React from 'react';
+import { connect } from 'react-redux';
 import {Link} from 'react-router-dom';
-
 import {atomPropType} from '../../constants/atomPropType';
-import EditHeader from './EditHeader';
 import BrowseHeader from './BrowseHeader';
+import EditHeader from './EditHeader';
+
+//REDUX CONNECTIONS
 
 class Header extends React.Component {
 
@@ -39,9 +41,6 @@ class Header extends React.Component {
     );
   }
 }
-
-//REDUX CONNECTIONS
-import { connect } from 'react-redux';
 
 function mapStateToProps(state) {
   return {

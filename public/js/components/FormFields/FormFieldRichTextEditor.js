@@ -1,8 +1,8 @@
-import React from 'react';
+import { customMultiBlockTextConfig, RichTextEditor, transformToLegacyMarkup } from '@guardian/prosemirror-editor';
 import {PropTypes} from 'prop-types';
+import React from 'react';
 import { errorPropType } from '../../constants/errorPropType';
 import ShowErrors from '../Utilities/ShowErrors';
-import { RichTextEditor, customMultiBlockTextConfig, transformToLegacyMarkup } from '@guardian/prosemirror-editor';
 
 const config = customMultiBlockTextConfig({ 
   allowedNodes: ["text", "paragraph", "hard_break"],

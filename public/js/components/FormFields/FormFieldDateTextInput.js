@@ -1,8 +1,8 @@
-import React from 'react';
-import {PropTypes} from 'prop-types';
-import ShowErrors from '../Utilities/ShowErrors';
-import { errorPropType } from '../../constants/errorPropType';
 import moment from 'moment';
+import {PropTypes} from 'prop-types';
+import React from 'react';
+import { errorPropType } from '../../constants/errorPropType';
+import ShowErrors from '../Utilities/ShowErrors';
 
 export default class FormFieldDateTextInput extends React.Component {
 
