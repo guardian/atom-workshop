@@ -13,7 +13,6 @@ import AtomStats from './components/AtomStats/AtomStats';
 import AtomList from './components/AtomList/AtomList';
 import ExternalAtom from './components/ExternalAtom/ExternalAtom';
 import AtomRoot from './components/AtomRoot/AtomRoot';
-import ContentSuggestions from './components/ContentSuggestions/ContentSuggestions';
 import CommonsDivisions from './components/CommonsDivisions/CommonsDivisions';
 
 import {loadToolsAuditPixel} from './tools-audit-pixel';
@@ -38,7 +37,6 @@ export const BaseApp = (props) => {
             <Route path="/atoms/:atomType/:id/stats" component={AtomStats} />
           </Route>
           <Route path="/external-atoms/:atomType/:id/link" component={ExternalAtom} />
-          <Route path="/suggestions" component={ContentSuggestions} />
           <Route path="/commonsdivisions" component={CommonsDivisions} />
           <IndexRedirect to="/find" />
         </Route>
