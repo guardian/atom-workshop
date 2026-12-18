@@ -46,8 +46,8 @@ object Smoke {
   def main(args: Array[String]): Unit = args match {
     case Array("preview", deb, templatePath) =>
       require(
-        System.getProperty("java.specification.version") == "11",
-        "Workshop requires Java 11"
+        System.getProperty("java.specification.version") == "21",
+        "Workshop requires Java 21"
       )
       val artifact = Path.of(deb)
       require(
