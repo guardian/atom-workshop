@@ -49,13 +49,10 @@ components for embedding in articles.
 - **AWS CLI** — [installation guide](http://docs.aws.amazon.com/cli/latest/userguide/installing.html)
 - **AWS credentials** for the `composer` and `capi` accounts, obtained from
   [Janus](https://janus.gutools.co.uk/multi-credentials?&permissionIds=capi-dev,composer-dev)
-- **Node** — use [nvm](https://github.com/nvm-sh/nvm) to manage versions (`brew install nvm` if needed)
-- **Java 11** — installed via [asdf](https://asdf-vm.com/):
+- **Node & Java 11** — managed via [mise](https://mise.jdx.dev/) using [`.tool-versions`](.tool-versions):
 
   ```shell
-  brew install asdf
-  asdf plugin add java
-  asdf install
+  mise install
   ```
 
 ### Setup
@@ -72,10 +69,10 @@ components for embedding in articles.
    aws configure set default.s3.signature_version s3v4
    ```
 
-2. **Switch to the correct Node version:**
+2. **Install tool versions with mise:**
 
    ```shell
-   nvm use
+   mise install
    ```
 
 3. **Install dependencies and compile client-side assets:**

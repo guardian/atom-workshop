@@ -13,7 +13,7 @@ supply the template yourself.
 
 The default candidate is `target/atom-workshop_1.0_all.deb` in this repository.
 If it is missing, the script builds it using Yarn, the Node version in
-[`.nvmrc`](../.nvmrc), and sbt. If it already exists, the script reuses it.
+[`.tool-versions`](../.tool-versions), and sbt. If it already exists, the script reuses it.
 Pass an explicit path to test a downloaded CI package or another candidate.
 Explicit package paths and `SMOKE_TEMPLATE` overrides can be absolute or
 relative to the directory you invoke the script from. The package and template
@@ -22,7 +22,7 @@ must be readable by the non-root smoke container.
 ### Building a candidate
 
 To rebuild and run the unit tests explicitly, use the Node version in
-[`.nvmrc`](../.nvmrc), Yarn, Java 11, and sbt from the repository root:
+[`.tool-versions`](../.tool-versions), Yarn, Java 11, and sbt from the repository root:
 
 ```sh
 yarn install --force --frozen-lockfile

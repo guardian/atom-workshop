@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 
 echo "Running client-dev script"
-node_version=`cat .nvmrc`
-echo "This project requires Node version" $node_version ". If the build fails, try running 'nvm use' to make sure you are on the correct version"
+echo "This project uses mise (.tool-versions) for tool versions. If the build fails, run 'mise install'."
 
 IS_DEBUG=false
 for arg in "$@"
