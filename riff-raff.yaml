@@ -12,7 +12,7 @@ deployments:
     parameters:
       amiTags:
         BuiltBy: amigo
-        Recipe: editorial-tools-jammy-java11
+        Recipe: editorial-tools-jammy-java21
         AmigoStage: PROD
       amiEncrypted: true
       amiParameter: ImageId
